@@ -92,6 +92,9 @@ Stored procedures, where the engine has them, are used only to cut round trips o
 A file may contain parameters that are filled in at execution time. Use named placeholders written `$customer_id` — both SQLite and DuckDB accept that form — and bind values through the driver; never splice values into the SQL text.
 A parameter is always a value; it cannot supply a table or column name.
 
+Where a query must take a table or column name at run time, the name enters the program as an identifier type and the SQL is rendered by one typed builder that quotes it (see "Domain types at the boundary" in `kejser-code:code-style`).
+Never a plain string quoted inside each query.
+
 ```sql
 -- customer-by-id.sql
 SELECT customer_id, customer, credit

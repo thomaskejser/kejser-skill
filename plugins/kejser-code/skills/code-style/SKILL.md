@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: Thomas's language-agnostic code conventions — minimal comments (contract only, rationale in docs), comments and docs describe the code as it is now (never its history), guard clauses, fail loudly, no silently-ignored input, DRY, aggressively removing dead code (including database objects a rename left behind), minimal local changes, a root TODO.md of parked work, how to test and verify, and revisiting changed code against the rules after every feature or rework. Use whenever writing, editing, or reviewing code in any language, writing code comments, deciding where design rationale goes, parking work for later in TODO.md, or finishing a feature or rework.
+description: Thomas's language-agnostic code conventions — minimal comments (contract only, rationale in docs), comments and docs describe the code as it is now (never its history), guard clauses, fail loudly, domain types (SQL identifiers, literals, paths, ids) converted once at the boundary and rendered by one typed builder instead of strings escaped at every use, no silently-ignored input, DRY, aggressively removing dead code (including database objects a rename left behind), minimal local changes, a root TODO.md of parked work, how to test and verify, and revisiting changed code against the rules after every feature or rework. Use whenever writing, editing, or reviewing code in any language, writing code comments, deciding where design rationale goes, parking work for later in TODO.md, or finishing a feature or rework.
 ---
 
 # Code style
@@ -44,6 +44,22 @@ They never tell the story of how it got here.
 - **Keep changes minimal and local.** No generic abstraction until the operation is genuinely needed in several places.
 - **DRY.** Reuse existing helpers, clients and dispatchers before writing new ones. Never create two code paths for the same thing.
 - When editing someone else's code, match its idioms, even where you would do it differently.
+
+## Domain types at the boundary
+
+Thomas: "We need to be MUCH better at making this dry … columns are obviously of type identifier."
+
+- A value whose meaning changes how it is checked or rendered (a SQL identifier, a SQL literal, a path, a URL, an id) is converted to its own type once, where it enters the program.
+  - The type can only be built through that conversion, so holding one proves it was checked.
+  - Interior code takes the type, never a plain string.
+- The boundary is where input arrives: a CLI flag, an API or tool input, a config file, a row read from outside.
+  - Where the boundary has a schema, the schema does the conversion, e.g. a zod schema that transforms a string into an `Identifier`, so the MCP TypeScript SDK advertises the input side and hands the handler the parsed value.
+- Text in another language (SQL, shell commands, HTML) is assembled by one builder that accepts only typed fragments and rejects raw strings at runtime too, e.g. a tagged template ``sql`SELECT ${columns} FROM ${table}` ``.
+  - Escaping then lives in one place and cannot be forgotten.
+  - Never pass raw strings around and escape them at each use site.
+- A type the compiler does not check enforces nothing.
+  - TypeScript branded types count only if `tsc --noEmit` runs in the test script; Node's type stripping checks nothing.
+  - Otherwise the builder's runtime check is the guard.
 
 ## Remove dead code
 
