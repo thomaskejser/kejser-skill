@@ -1,6 +1,6 @@
 ---
 name: collaboration
-description: How Thomas wants agents to work alongside Thomas and other agents — pulling and rebasing at session start and after idling, staging and committing in shared trees, commit authorship trailers, shared dev servers, reporting findings honestly, and handling credentials and production systems. Use at the start of every session, when resuming after a pause, before any git commit, when several agents share a working tree, when reporting results or handing off work, and when touching credentials, clusters, or production.
+description: How Thomas wants agents to work alongside Thomas and other agents — pulling and rebasing at session start and after idling, switching tasks by WIP-committing and changing branch in place (no extra worktrees, no stash), staging and committing in shared trees, commit authorship trailers, shared dev servers, reporting findings honestly, and handling credentials and production systems. Use at the start of every session, when resuming after a pause, before any git commit, when switching to another branch or task with uncommitted work, when several agents share a working tree, when reporting results or handing off work, and when touching credentials, clusters, or production.
 ---
 
 # Collaboration
@@ -27,6 +27,17 @@ description: How Thomas wants agents to work alongside Thomas and other agents �
 - **Don't explain a change you did not make.** If you don't know why a change exists, say what it does and keep the message short.
 - History belongs in commit messages and design docs, not in code comments.
 - Land large work as separable slices (e.g. definition, handler, integration) that still go in together.
+
+## Switching tasks
+
+To work on another branch in a checkout that has uncommitted changes, park the work in a WIP commit and switch branches in place.
+
+- Commit the current work on its branch as `WIP: <what it is>`, staging explicit paths as above, then check out the other branch in the same folder.
+- Never create a second git worktree to avoid the switch, unless Thomas asks for one.
+- Never `git stash` to switch tasks; stashed work is invisible on the branch and easy to lose.
+- To resume, check the branch out again and continue from the WIP commit: `git reset --soft HEAD~1`, or amend it into the real commit.
+  A `WIP:` commit is never pushed as finished work or merged.
+- If any of the uncommitted changes came from another session, ask before committing them, as with pulling.
 
 ## Shared working trees
 
