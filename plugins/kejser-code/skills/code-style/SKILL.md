@@ -1,11 +1,22 @@
 ---
 name: code-style
-description: Thomas's language-agnostic code conventions — minimal comments (contract only, rationale in docs), comments and docs describe the code as it is now (never its history), guard clauses, fail loudly, domain types (SQL identifiers, literals, paths, ids) converted once at the boundary and rendered by one typed builder instead of strings escaped at every use, no silently-ignored input, DRY, aggressively removing dead code (including database objects a rename left behind), minimal local changes, a root TODO.md of parked work, how to test and verify, and revisiting changed code against the rules after every feature or rework. Use whenever writing, editing, or reviewing code in any language, writing code comments, deciding where design rationale goes, parking work for later in TODO.md, or finishing a feature or rework.
+description: Thomas's language-agnostic code conventions — data structures designed, agreed and scaffolded as types before any functionality, minimal comments (contract only, rationale in docs), comments and docs describe the code as it is now (never its history), guard clauses, fail loudly, domain types (SQL identifiers, literals, paths, ids) converted once at the boundary and rendered by one typed builder instead of strings escaped at every use, no silently-ignored input, DRY, aggressively removing dead code (including database objects a rename left behind), minimal local changes, a root TODO.md of parked work, how to test and verify, and revisiting changed code against the rules after every feature or rework. Use whenever designing or scaffolding a new system or feature, writing, editing, or reviewing code in any language, writing code comments, deciding where design rationale goes, parking work for later in TODO.md, or finishing a feature or rework.
 ---
 
 # Code style
 
 Applies in every language. Language-specific rules (e.g. `kejser-code:cpp`, `kejser-web:sveltekit`) build on this. Where a repo's own `CLAUDE.md`/`AGENTS.md` is stricter, the repo wins.
+
+## Data structures first
+
+Thomas: "this is how I want to go about designing things in general. Data structure before functionality."
+
+- A new system or major feature starts with its data structures, written down and agreed with Thomas before any functionality.
+  - For each: its fields and their types, size and bit layout where it matters, who owns it, which locks or atomics guard it, and which memory budget it is charged to.
+- Scaffold them in code as types only: structs, enums, constants and compile-time size assertions.
+  No functions, no tests and no wiring between components yet.
+- Write functions only once Thomas agrees the data structures are clear.
+- The design documents and the scaffolded types say the same thing; when one changes, update the other in the same change.
 
 ## Comments: default to none
 
