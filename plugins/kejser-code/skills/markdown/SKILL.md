@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: How Thomas wants Markdown files written — one sentence per line, tables padded so the source reads as a grid, intent stated in bullets rather than long prose, a single top-level # header, uppercase file names with a lowercase .md extension, and describing the current state rather than history. Use whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
+description: How Thomas wants Markdown files written — one sentence per line, tables padded so the source reads as a grid, intent stated in bullets rather than long prose, a single top-level # header, references to other documents and sections as relative links rather than bare file names, uppercase file names with a lowercase .md extension, and describing the current state rather than history. Use whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
 ---
 
 # Markdown files
@@ -54,6 +54,17 @@ It governs files, not chat replies.
 - No changelog sections, "previously…", "now uses…", or dated update notes.
 - When the code changes, rewrite the affected text instead of appending to it.
 - History lives in git (see `kejser-code:code-style`).
+
+## Links between files
+
+Thomas: "please use links between documents so I can navigate them too (instead of using the name of the document)".
+
+- A reference to another Markdown file is a relative link: `[CACHE_DISK.md](CACHE_DISK.md)`, `[the design](../DESIGN.md)`.
+- A reference to a section links to its heading anchor: `[Memory budget](DESIGN.md#memory-budget)`.
+- Never a bare file name or a quoted section name in prose, such as "see DESIGN.md" or "(CACHE_INDEX.md, Concurrency)".
+- `TODO.md`, source files and folders in the same repo are linked the same way: `[cache.rs](../src/cache.rs)`.
+- Links are relative to the file they are in, never absolute paths or URLs to the repo's own files.
+- Code spans stay plain where the text names a path as a value, such as a command argument or a config entry, rather than pointing the reader to the file.
 
 ## File names
 
