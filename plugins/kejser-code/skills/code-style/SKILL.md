@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: Thomas's language-agnostic code conventions — data structures designed, agreed and scaffolded as types before any functionality, minimal comments (contract only, rationale in docs), comments and docs describe the code as it is now (never its history), guard clauses, fail loudly, domain types (SQL identifiers, literals, paths, ids) converted once at the boundary and rendered by one typed builder instead of strings escaped at every use, no silently-ignored input, DRY, aggressively removing dead code (including database objects a rename left behind), minimal local changes, a root TODO.md of parked work, how to test and verify, and revisiting changed code against the rules after every feature or rework. Use whenever designing or scaffolding a new system or feature, writing, editing, or reviewing code in any language, writing code comments, deciding where design rationale goes, parking work for later in TODO.md, or finishing a feature or rework.
+description: Thomas's language-agnostic code conventions — data structures designed, agreed and scaffolded as types before any functionality, minimal comments (contract only, rationale in docs), comments and docs describe the code as it is now (never its history), guard clauses, fail loudly, domain types (SQL identifiers, literals, paths, ids) converted once at the boundary and rendered by one typed builder instead of strings escaped at every use, no silently-ignored input, DRY, aggressively removing dead code (including database objects a rename left behind), minimal local changes, a root TODO.md of parked work, the fixed opening sections of a design document (design goals, assumptions, architecture, measurements), how to test and verify, and revisiting changed code against the rules after every feature or rework. Use whenever designing or scaffolding a new system or feature, writing, editing, or reviewing code in any language, writing code comments, deciding where design rationale goes, writing a design document, parking work for later in TODO.md, or finishing a feature or rework.
 ---
 
 # Code style
@@ -114,6 +114,17 @@ After finishing a new feature or reworking one, go back over every file the work
 ## Docs
 
 - Rationale and design live in `docs/` (or `doc/`) as one file per topic, not in source.
+- A design document starts with these sections, in this order, after its `#` title and a short intro:
+
+  | Section      | Holds                                            |
+  | ------------ | ------------------------------------------------ |
+  | Design goals | What the design must achieve                     |
+  | Assumptions  | What it takes as given                           |
+  | Architecture | The diagram of how data flows through the system |
+  | Measurements | What was measured                                |
+
+  - Measurements has a `### Stack traces` subsection holding profiles with call stacks.
+  - The detailed sections of the design follow them.
 - When you hit a constraint, write it down where the next author will read it (e.g. `docs/LIMITATIONS.md`) rather than leaving it to be rediscovered.
 - Every project has a `TODO.md` at its root, listing work Thomas has parked for later.
   - Add an item when Thomas parks something, or when work is deliberately left out of the current change.
