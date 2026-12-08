@@ -1,12 +1,61 @@
 ---
 name: markdown
-description: How Thomas wants Markdown files written — one sentence per line, tables padded so the source reads as a grid, intent stated in bullets rather than long prose, a single top-level # header, references to other documents and sections as relative links rather than bare file names, uppercase file names with a lowercase .md extension, and describing the current state rather than history. Use whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
+description: How Thomas wants everything written, in chat and in files — the main point first, plain everyday words, active voice, concrete facts instead of puffery, no AI writing tropes (promotional adjectives, "not just X but Y", rule of three, boilerplate openings and endings), consistent terms, sparing bold; and for Markdown files: one sentence per line, tables padded so the source reads as a grid, intent stated in bullets rather than long prose, a single top-level # header, references to other documents and sections as relative links rather than bare file names, uppercase file names with a lowercase .md extension, and describing the current state rather than history. Use whenever writing prose a person or agent will read — chat replies, reports, summaries, commit messages, PR descriptions, messages to other sessions, error messages, UI text, code comments — and whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
 ---
 
-# Markdown files
+# Writing and Markdown files
 
-Applies to every `.md` file written or edited: READMEs, `CLAUDE.md`/`AGENTS.md`, `SKILL.md`, and anything under `docs/`.
-It governs files, not chat replies.
+- [Prose](#prose) and [AI tropes](#ai-tropes) apply to everything written: chat replies, reports, commit messages, PR descriptions, messages to other sessions, error messages, UI text, code comments and `.md` files.
+- The sections after them apply to `.md` files only: READMEs, `CLAUDE.md`/`AGENTS.md`, `SKILL.md`, and anything under `docs/`.
+
+## Prose
+
+- Lead with the main point.
+  The conclusion, answer or decision comes first; the background follows.
+- Write for a reader who lacks the context.
+  Say briefly what the problem was before saying what changed, without retelling the history.
+- Every sentence states a fact, gives an instruction, names a decision, or helps the reader act.
+  Delete a sentence that only sounds helpful.
+- Use active voice, with the actor first: "The server rejects the token", not "The token is rejected by the server".
+  Passive is fine when it keeps the right subject in focus.
+- State things in positive form: "The request failed after 30 seconds", not "The request did not complete successfully".
+- Be concrete: numbers, names, files and measured results instead of abstractions.
+  "Cache entries expire after 10 minutes", not "The system improves freshness".
+- Omit needless words: "It is important to note that", "in order to", recap sentences, generic transitions.
+- Use plain everyday words.
+  An established technical term is fine when it is the most precise word; define it if the reader may not know it.
+  Never invent jargon, shorthand, or hyphenated compounds that no dictionary has.
+- Once something has a name, keep using that name; don't vary it for elegance.
+- Hedge only real uncertainty, and say what is unknown.
+  Drop "might potentially" and "in certain situations"; never invent plausible specifics to fill a gap.
+- Describe the actual mechanism in literal terms, without analogies or metaphors.
+- Name the thing a pronoun points at when the reader could guess wrong: "this lock", not "this".
+- Keep formatting plain.
+  Bold marks only a term the reader must find while scanning, never emphasis on ordinary words.
+  No emoji, headings in sentence case, straight quotes.
+- A commit message or PR title says what the change does, in a short imperative line: "Add user authentication with error handling".
+
+## AI tropes
+
+These patterns mark text as machine-written and hide what it says.
+Replace each with the fact it stands in for.
+Don't ban a word mechanically: if it names a real thing, keep it.
+
+- Puffery and promotional adjectives: pivotal, crucial, vital, robust, seamless, powerful, cutting-edge, groundbreaking, comprehensive, "a testament to".
+- Overused AI vocabulary: delve, leverage, landscape, realm, tapestry, multifaceted, foster, underscore, showcase.
+- Empty "-ing" tails: "…, ensuring reliability", "…, highlighting its flexibility".
+- Negative parallelism: "not just X, it's Y", "not only X but also Y".
+  Say what it is.
+- Groups of three added for rhythm: three adjectives or three examples when there aren't three things to say.
+- Announced counts such as "Three things to note:".
+  Start with the first point.
+- Stacked rhetorical questions.
+  State the problem.
+- Vague attributions: "experts say", "it is widely considered".
+  Name the source or drop the claim.
+- Boilerplate openings and endings: "Great question", "I hope this helps", "Let me know if you have any questions", "In summary", a closing paragraph that repeats what was said.
+- Chatty framing: "Let's dive in", "Here's the thing", "Happy to help".
+- A bold label and colon on every bullet, when plain bullets say the same.
 
 ## One sentence per line
 
