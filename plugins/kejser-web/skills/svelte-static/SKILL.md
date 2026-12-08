@@ -1,6 +1,6 @@
 ---
 name: svelte-static
-description: How we build static SvelteKit sites (blogs, docs, content and marketing sites) — adapter-static, every page prerendered with no client JavaScript by default, Markdown content collections (the src/content layout, front matter, links, images) rendered at build time by a ready-made markdown.ts and Prose component, build-time code highlighting, SEO metadata and sitemap, and publishing to cPanel. Use whenever creating, scaffolding or extending a static or prerendered Svelte site, adding content collections, posts, pages, tags or pagination, rendering Markdown files to HTML, or setting up SEO for one.
+description: How we build static SvelteKit sites (blogs, docs, content and marketing sites): adapter-static, every page prerendered with no client JavaScript by default, Markdown content collections (the src/content layout, front matter, links, images) rendered at build time by a ready-made markdown.ts and Prose component, build-time code highlighting, SEO metadata and sitemap, and publishing to cPanel. Use whenever creating, scaffolding or extending a static or prerendered Svelte site, adding content collections, posts, pages, tags or pagination, rendering Markdown files to HTML, or setting up SEO for one.
 ---
 
 # Static Svelte sites
@@ -10,7 +10,7 @@ Use it for content that changes only when the site is rebuilt: blogs, documentat
 An app that needs per-request data, logins or a database at runtime is an adapter-node app (see `kejser-web:web-stack`).
 
 `~/source/database-doctor` is the reference implementation for the routes and the content pipeline.
-Its stylesheets do not follow `kejser-web:css`; the skill wins.
+Its stylesheets don't follow `kejser-web:css`; the skill wins.
 
 ## Related skills
 
@@ -43,11 +43,11 @@ npm i -D gray-matter marked github-slugger marked-shiki shiki @types/node
   ```
 
 - Pages ship as HTML and CSS only.
-  A page that genuinely needs interactivity sets `export const csr = true;` in its own `+page.ts`.
+  A page that needs interactivity sets `export const csr = true;` in its own `+page.ts`.
 - `load` functions in `+page.server.ts` run at build time, so they read content from disk with `node:fs`.
 - Every dynamic route (`[post]`, `[tag]`, `[page]`) exports `entries()` listing every value it renders.
 - `src/routes/404/+page.svelte` is the not-found page; it prerenders to `404.html`, which the host serves for unknown paths.
-  adapter-static's `fallback` is not used: without client rendering, its page is empty.
+  Don't use adapter-static's `fallback`: without client rendering, its page is empty.
 
 ### Broken links fail the build
 
@@ -141,7 +141,7 @@ static/
 
 ### Rendering Markdown
 
-Two files in this skill's folder do the work, copied into the project unchanged:
+Copy these two files from this skill's folder into the project unchanged:
 
 | File                           | Copy to                           | Does                                                                           |
 | ------------------------------ | --------------------------------- | ------------------------------------------------------------------------------ |
@@ -174,9 +174,9 @@ export async function load() {
   A missing file is a 404, so a broken link fails the build naming the page that links to it.
 - `listMarkdown(collection)` returns every content path in a collection, for `entries()` and index pages.
 - `renderMarkdown(name, source)` renders text already in hand, such as an `import.meta.glob` `?raw` import.
-- It renders with `marked`, gives headings GitHub-style anchor ids with `github-slugger`, and highlights code with Shiki through `marked-shiki`.
+- `markdown.ts` renders with `marked`, gives headings GitHub-style anchor ids with `github-slugger`, and highlights code with Shiki through `marked-shiki`.
 - Renders are safe to run concurrently: `Promise.all(listMarkdown('faq').map((name) => loadMarkdown(name)))` is fine.
-  Heading ids are counted per document; `marked-gfm-heading-id` shares one counter across documents, so it isn't used.
+  Heading ids are counted per document; `marked-gfm-heading-id` shares one counter across documents, so `markdown.ts` doesn't use it.
   One Shiki highlighter is shared by every page, and loads each language on first use.
 - Code colours follow the page's `color-scheme` through `light-dark()`; `themes` picks the pair, GitHub light and dark by default.
 - A fence with an unknown language, an empty body, or anything but exactly one `#` heading fails the build.

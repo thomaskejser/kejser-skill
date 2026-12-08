@@ -1,17 +1,16 @@
 ---
 name: code-signing
-description: When and how Thomas's Windows binaries and installers are code-signed — free and open-source releases ship unsigned with SHA-256 checksums, signing happens only for a paid app, and never through SignPath-style programmes that demand an install-time privacy policy or a network opt-out. Also the reference for signing a paid app — certificate options and prices, SmartScreen reputation, signtool, Inno Setup and CI. Use whenever releasing, packaging or publishing a Windows executable or installer, writing a release pipeline, or when code signing, Authenticode, SmartScreen, Smart App Control, Defender warnings or a signing service comes up.
+description: When and how Thomas's Windows binaries and installers are code-signed: free and open-source releases ship unsigned with SHA-256 checksums, signing happens only for a paid app, and never through SignPath-style programmes that demand an install-time privacy policy or a network opt-out. Also the reference for signing a paid app: certificate options and prices, SmartScreen reputation, signtool, Inno Setup and CI. Use whenever releasing, packaging or publishing a Windows executable or installer, writing a release pipeline, or when code signing, Authenticode, SmartScreen, Smart App Control, Defender warnings or a signing service comes up.
 ---
 
 # Code signing
 
 ## The rule
 
-- Free and open-source releases are not signed.
-  They ship unsigned, with a `SHA256SUMS` file published next to the downloads.
+- Free and open-source releases ship unsigned, with a `SHA256SUMS` file published next to the downloads.
 - Thomas signs only when creating a paid app.
   Don't buy a certificate, set up a signing service or add signing to CI for anything else.
-- No SignPath-style programmes: never add an install-time privacy policy page, a network opt-out or any other requirement just to qualify for a free signing service.
+- No SignPath-style programmes: never add an install-time privacy policy page, a network opt-out or any other requirement to qualify for a free signing service.
 - Unsigned Windows binaries get SmartScreen and Smart App Control warnings; that is accepted for free releases, not a reason to sign.
 
 ## Reference: when a paid app is signed
@@ -29,8 +28,8 @@ Researched 2026-11-02; check prices and rules again before buying.
 
 - OV and IV keys must live on a hardware token or HSM (CA/B Forum, since June 2023).
 - Certificates issued from 1 March 2026 are valid for at most 460 days (Ballot CSC-31).
-- EV no longer bypasses SmartScreen ([Microsoft](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)), so it isn't worth its price.
-- Microsoft's overview of the options: <https://learn.microsoft.com/windows/apps/package-and-deploy/code-signing-options>.
+- EV doesn't bypass SmartScreen ([Microsoft](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation)), so it isn't worth its price.
+- Microsoft's overview of the signing options: <https://learn.microsoft.com/windows/apps/package-and-deploy/code-signing-options>.
 
 ### SmartScreen and Defender
 

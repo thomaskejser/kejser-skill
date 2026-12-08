@@ -1,13 +1,13 @@
 ---
 name: ux-design
-description: Thomas's UX design principles for any user interface (web, Win32, other desktop) — show each fact once, let the visual (icon, colour, position) carry information instead of annotations, reveal detail at the next zoom level, the same action works on every representation of an item, one filter or selection drives every view, anchor elements cleanly to edges and centres with pixel-perfect alignment and no wavy margins, treat space as scarce, high-contrast text with black outlines over variable backgrounds, never hide content behind overlays or highlights, one colour palette with RGB codes defined in a single central place, every design in both a light and a dark theme with a theme switch visible only in debug mode, responsive layouts with relative font sizes and fixed rules for each width band, and reports annotated with at most one sentence per panel. Use whenever designing or changing screens, views, tabs, maps, tables, legends, overlays, highlights, icons or colours, reports, dashboards, panels or charts, and when Thomas gives feedback on a UI.
+description: Thomas's UX design principles for any user interface (web, Win32, other desktop): show each fact once, let the visual (icon, colour, position) carry information instead of annotations, reveal detail at the next zoom level, the same action works on every representation of an item, one filter or selection drives every view, anchor elements cleanly to edges and centres with pixel-perfect alignment and no wavy margins, treat space as scarce, high-contrast text with black outlines over variable backgrounds, never hide content behind overlays or highlights, one colour palette with RGB codes defined in a single central place, every design in both a light and a dark theme with a theme switch visible only in debug mode, responsive layouts with relative font sizes and fixed rules for each width band, and reports annotated with at most one sentence per panel. Use whenever designing or changing screens, views, tabs, maps, tables, legends, overlays, highlights, icons or colours, reports, dashboards, panels or charts, and when Thomas gives feedback on a UI.
 ---
 
 # UX design
 
 Applies to any user interface, whatever the toolkit.
-Web styling rules live in `kejser-web:css` and `kejser-web:sveltekit`, and this skill doesn't repeat them.
-Each principle lists how it played out in Thomas's corrections to a desktop map view: galaxy regions coloured by a metric, with a table beside the map.
+Web styling rules live in `kejser-web:css` and `kejser-web:sveltekit`; this skill doesn't repeat them.
+The "In practice" examples come from Thomas's corrections to a desktop map view: galaxy regions coloured by a metric, with a table beside the map.
 
 ## How Thomas iterates
 
@@ -19,7 +19,7 @@ Each principle lists how it played out in Thomas's corrections to a desktop map 
 
 ### 1. Show each fact once
 
-- Every element must add information not already on screen.
+- Every element adds information not already on screen.
 - In practice:
   - No title or summary above a table that speaks for itself: "Just the table."
   - No column restating a filter already chosen in a dropdown.
@@ -38,7 +38,7 @@ Each principle lists how it played out in Thomas's corrections to a desktop map 
 - Related views are levels of one view, not separate tabs.
 - A focused view keeps some surrounding context in sight.
 - In practice:
-  - The Region and Sectors tabs folded into zoom levels of the Map tab.
+  - The Region and Sectors views are zoom levels of the Map tab, not tabs of their own.
   - Double-click zooms in one level and a zoom-out button goes up one.
   - Sector names appear in a 3x3 zoomed grid instead of tiny names stacked in every cell: "then we have enough space to hold all names".
   - The 3x3 grid shrinks so more surrounding area shows.
@@ -64,7 +64,7 @@ Each principle lists how it played out in Thomas's corrections to a desktop map 
   - The colour legend sits bottom right.
   - The zoom-out button sits in the top corner of the map, just below the menus.
   - The view heading is centred over the map.
-  - On a content site, paragraphs capped at 65ch stopped short of the right edge that the header, headings and answer box line up on; the cap was removed so the column alone sets the width.
+  - On a content site, paragraphs have no 65ch cap, so they reach the right edge that the header, headings and answer box line up on; the column alone sets the width.
 
 ### 7. Treat space as scarce
 
@@ -72,7 +72,7 @@ Each principle lists how it played out in Thomas's corrections to a desktop map 
 - Content fills its whole area; no dead margins around a canvas.
 - In practice:
   - Lists cap at the top 20 items, plus a sum row.
-  - The legend moved into the space under the capped table.
+  - The legend sits in the space under the capped table.
   - The galaxy background fills the map area up to just under the zoom button, fitted to the zoom.
 
 ### 8. Text is readable at a glance on any background
@@ -82,22 +82,22 @@ Each principle lists how it played out in Thomas's corrections to a desktop map 
 
 ### 9. Never hide the content
 
-- Overlays, grids and highlights must leave the content underneath visible.
+- Overlays, grids and highlights leave the content underneath visible.
 - Mark a state with the smallest change that reads clearly.
 - In practice:
   - Sector grids are semi-transparent so the galaxy shows through.
-  - Selection changes the text colour only; Thomas rejected a dark highlight band behind it.
+  - Selection changes the text colour only, with no dark highlight band behind it (Thomas rejected one).
 
 ### 10. One palette, defined in one place
 
-- Choose a fixed palette of colours for the app and stick to it.
+- Each app has one fixed colour palette, and uses only its colours.
 - List every colour with its RGB code in one central file, and have all code refer to the colours from there.
-- Never write a colour literal anywhere else; a colour that's missing is added to the palette first.
+- Never write a colour literal anywhere else; add a missing colour to the palette first.
 - On the web, that file is `tokens.css`, as `kejser-web:css` describes.
 
 ### 11. Every design has a light and a dark theme
 
-- Design both themes from the start; neither is an afterthought.
+- Design both themes from the start.
 - Both come from the one palette in principle 10: each role colour has a light and a dark value.
 - Users get the theme their operating system asks for.
 - Add a button that switches between the two, visible only in debug mode, so every screen can be checked in both themes.
@@ -110,7 +110,7 @@ Each principle lists how it played out in Thomas's corrections to a desktop map 
 
 - Every design scales from a phone (320px wide) to a widescreen monitor.
 - Font sizes are relative to the user's base size, never fixed pixels, so the user's own text-size setting scales the whole UI.
-  Spacing that sits around text follows the same base.
+  Spacing around text follows the same base.
 - Layout changes at a small, fixed set of width bands, and each band has a stated rule:
 
   | Band   | Width          | Rule                                                                                      |
@@ -126,5 +126,5 @@ Each principle lists how it played out in Thomas's corrections to a desktop map 
 ### 13. Annotate reports as little as possible
 
 - Each report, panel or chart gets at most one sentence saying what the data contains.
-- If the data isn't clear, that is a UX and rendering problem: fix the chart, layout, labels or interaction instead of explaining it.
+- Unclear data is a UX and rendering problem: fix the chart, layout, labels or interaction instead of explaining it.
 - No paragraphs on how to read a chart, what "higher is better" means or how the data was measured, and no hover hints.

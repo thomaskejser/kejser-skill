@@ -1,17 +1,21 @@
 ---
 name: sql-design
-description: How Thomas designs SQL surfaces and writes SQL — established statement forms, presence semantics, precise SQLSTATEs, rejecting unsupported syntax, naming of system views and catalog columns (singular views, _log history views, identity columns named after the object, <object>_id keys, created_time and altered_time as timestamptz, UPPERCASE enum values), SQL kept in .sql files. Use when designing SQL syntax, utility statements, system views or catalog tables for a database engine, mapping an API onto SQL, writing SQL-facing error handling, or deciding where SQL text lives in an application.
+description: How Thomas designs SQL surfaces and writes SQL: established statement forms, presence semantics, precise SQLSTATEs, rejecting unsupported syntax, naming of system views and catalog columns (singular views, _log history views, identity columns named after the object, <object>_id keys, created_time and altered_time as timestamptz, UPPERCASE enum values), SQL kept in .sql files. Use when designing SQL syntax, utility statements, system views or catalog tables for a database engine, mapping an API onto SQL, writing SQL-facing error handling, or deciding where SQL text lives in an application.
 ---
 
 # SQL design
 
 ## Designing statements
 
-- Use the **established forms**: `CREATE`, `ALTER`, `DROP`, `SHOW`, `DESCRIBE`, `USE`. Design the SQL a user expects — don't mirror a client library's or RPC's shape, and don't map one RPC to one statement.
-- **Preserve presence semantics.** Omitted, empty, zero, `NULL` and `DEFAULT` are different things and must stay distinguishable from parser to handler.
-- **Never accept syntax a handler later ignores.** Out-of-scope clauses are rejected by the grammar, with a clear error.
-- One form, one code path. If two spellings mean the same thing, they share an implementation.
-- Confirm semantics in the service implementation, not just in the proto or client — they drift.
+- Use the established forms: `CREATE`, `ALTER`, `DROP`, `SHOW`, `DESCRIBE`, `USE`.
+  Design the SQL a user expects; don't mirror a client library's or RPC's shape, and don't map one RPC to one statement.
+- Preserve presence semantics.
+  Omitted, empty, zero, `NULL` and `DEFAULT` are different things and stay distinguishable from parser to handler.
+- Never accept syntax a handler later ignores.
+  The grammar rejects out-of-scope clauses with a clear error.
+- One form, one code path.
+  If two spellings mean the same thing, they share an implementation.
+- Confirm semantics in the service implementation, not only in the proto or client, because the two drift apart.
 
 ## Errors and results
 
@@ -66,12 +70,12 @@ How a database engine names the views and columns it exposes about itself.
 
 ## Tests
 
-Cover each statement's success, every clause and modifier, absence, conflict, and downstream failure — plus rejection cases proving out-of-scope syntax fails.
+Cover each statement's success, every clause and modifier, absence, conflict, and downstream failure, plus rejection cases proving out-of-scope syntax fails.
 
 ## SQL in applications
 
-SQL text lives in standalone `.sql` files, loaded or imported by the application — not built from strings inlined in host-language code. To change a query, edit its `.sql` file.
-DDL goes in `schema/` and queries in `sql/` (see `kejser-code:database`).
-A table or column name chosen at run time is an identifier type, quoted by one typed builder, never a string escaped where it is used (see `kejser-code:code-style`).
-
-DuckDB is the default engine for local analytics, staging and reporting.
+- SQL text lives in standalone `.sql` files that the application loads or imports, never in strings inlined in host-language code.
+  To change a query, edit its `.sql` file.
+- DDL goes in `schema/` and queries in `sql/` (see `kejser-code:database`).
+- A table or column name chosen at run time is an identifier type, quoted by one typed builder, never a string escaped where it is used (see `kejser-code:code-style`).
+- DuckDB is the default engine for local analytics, staging and reporting.

@@ -1,11 +1,11 @@
 ---
 name: social-logos
-description: SVG logos for the major social media platforms (Bluesky, Discord, Facebook, GitHub, Instagram, LinkedIn, Mastodon, Medium, Messenger, Patreon, Pinterest, Reddit, Signal, Snapchat, Substack, Telegram, Threads, TikTok, Tumblr, Twitch, Vimeo, WhatsApp, X, YouTube), each as a theme-following currentColor version plus light- and dark-surface versions, with a SocialLogo Svelte component, brand-colour CSS, sources, licences and brand-usage rules. Use whenever a page needs a social media or platform logo or icon — share buttons, profile links, integration pages, footers.
+description: SVG logos for the major social media platforms (Bluesky, Discord, Facebook, GitHub, Instagram, LinkedIn, Mastodon, Medium, Messenger, Patreon, Pinterest, Reddit, Signal, Snapchat, Substack, Telegram, Threads, TikTok, Tumblr, Twitch, Vimeo, WhatsApp, X, YouTube), each as a theme-following currentColor version plus light- and dark-surface versions, with a SocialLogo Svelte component, brand-colour CSS, sources, licences and brand-usage rules. Use whenever a page needs a social media or platform logo or icon: share buttons, profile links, integration pages, footers.
 ---
 
 # Social media logos
 
-Ready-made logos for 24 platforms, in this skill's folder.
+This skill's folder holds ready-made logos for 24 platforms.
 Never draw a platform logo by hand or fetch one from a random site; use these.
 
 ## What's here
@@ -23,7 +23,7 @@ Never draw a platform logo by hand or fetch one from a random site; use these.
 
 - Every logo has a `0 0 24 24` `viewBox` and a `<title>` naming the brand.
 - `light` and `dark` use the brand colour when it reaches 3:1 contrast with the surface, otherwise black or white.
-  `SOURCES.md` lists which.
+  [SOURCES.md](SOURCES.md) lists which.
 
 ## In a SvelteKit app
 
@@ -62,18 +62,18 @@ Never draw a platform logo by hand or fetch one from a random site; use these.
 - Keep clear space around it of at least a quarter of its size.
 - Don't draw it smaller than 16px.
 - Don't make it bigger than your own logo or imply the platform endorses the app.
-- A platform's own guidelines win where they are stricter; `SOURCES.md` links them.
+- A platform's own guidelines win where they are stricter; [SOURCES.md](SOURCES.md) links them.
 
 ## Licences
 
 - 23 logos come from Simple Icons and are CC0; they need no attribution.
 - LinkedIn comes from Font Awesome Free and is CC BY 4.0.
   Its attribution comment stays in its SVG files and in `social-logos.ts`, and the app's credits or licence notice names Font Awesome.
-- The logos are trademarks of their owners whatever the file licence; they may only refer to the platform.
+- The logos are trademarks of their owners whatever the file licence; use a logo only to refer to its platform.
 
 ## Adding a brand
 
-- Add its slug to `generate.mjs`.
+- Add its slug to [`generate.mjs`](generate.mjs).
   Take it from Simple Icons when it has one, otherwise from Font Awesome Free brands with the official brand colour.
 - Run `npm install && npm run generate` in this folder, and commit the generated files.
 - Changes to this skill go through the `Skills` agent (see `kejser-code:skill-updates`).

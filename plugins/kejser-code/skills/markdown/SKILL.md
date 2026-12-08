@@ -116,6 +116,8 @@ Thomas: "please use links between documents so I can navigate them too (instead 
 - `TODO.md`, source files and folders in the same repo are linked the same way: `[cache.rs](../src/cache.rs)`.
 - Links are relative to the file they are in, never absolute paths or URLs to the repo's own files.
 - A path given as a value, such as a command argument or a config entry, stays a code span, not a link.
+- A skill refers to another skill by its name, `kejser-code:database`, and to a section of it by name in quotes, because installed plugins don't keep the repo's folder layout.
+  Links within one skill's own folder are relative as above.
 
 ## File names
 

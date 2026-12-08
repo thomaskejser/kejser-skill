@@ -1,6 +1,6 @@
 ---
 name: cpanel
-description: Publishing a static site to cPanel shared hosting over FTPS — the build is zipped, uploaded with a one-shot PHP unpack script, and unpacked in the web root. Every deploy is preceded by a commit and push, then a fresh build. Includes a ready-made deploy-cpanel.ts helper, the <PREFIX>_FTP_* / <PREFIX>_SITE_URL environment variables (kept in shell exports such as ~/.zshenv), and the .htaccess every site ships (extensionless URLs, 404 page, cPanel's PHP handler). Use whenever deploying, publishing or uploading a site to cPanel, shared hosting, Apache or an FTP server, setting up a deploy script or .htaccess for an adapter-static SvelteKit site, or choosing its deploy environment variables.
+description: Publishing a static site to cPanel shared hosting over FTPS: the build is zipped, uploaded with a one-shot PHP unpack script, and unpacked in the web root. Every deploy starts with a commit and push, then a fresh build. Includes a ready-made deploy-cpanel.ts helper, the <PREFIX>_FTP_* / <PREFIX>_SITE_URL environment variables (kept in shell exports such as ~/.zshenv), and the .htaccess every site ships (extensionless URLs, 404 page, cPanel's PHP handler). Use whenever deploying, publishing or uploading a site to cPanel, shared hosting, Apache or an FTP server, setting up a deploy script or .htaccess for an adapter-static SvelteKit site, or choosing its deploy environment variables.
 ---
 
 # Publishing to cPanel
@@ -19,7 +19,7 @@ Node servers deploy as described in `kejser-web:deploying`.
    It unzips into its own directory, deletes the zip and itself, and answers `deployed`.
 5. Remove both files over FTP in any case, so a failed deploy leaves nothing behind.
 
-- One upload of one file is much faster than FTP-ing thousands of small files.
+- Uploading one file is much faster than uploading thousands of small files over FTP.
 - The random name keeps outsiders from triggering the unpack script.
 - Our sites never use PHP; the unpack script is the only PHP that ever runs.
 
@@ -54,7 +54,7 @@ Node servers deploy as described in `kejser-web:deploying`.
 
 - The helper needs Node ≥22.18 to run TypeScript directly.
 - `node scripts/deploy-cpanel.ts [PREFIX] [buildDir]` takes the prefix and the build directory, `build` by default.
-- From code: `deployToCpanel(cpanelTargetFromEnv('DOGS'), 'build')`.
+- From code, call `deployToCpanel(cpanelTargetFromEnv('DOGS'), 'build')`.
 
 ## Environment variables
 

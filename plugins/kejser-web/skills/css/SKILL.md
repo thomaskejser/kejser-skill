@@ -1,6 +1,6 @@
 ---
 name: css
-description: CSS conventions — semantic styling only, no Tailwind or any utility-class framework, a fixed set of global stylesheets (tokens, reset, text, table, form, navigation, layout, feedback) in cascade layers, role-named design tokens with light-dark() theming in both a light and a dark theme plus a debug-only theme switch, single-column page content (no side panels unless Thomas asks), fluid responsive layout with rem font sizes, three em width bands and a page that never scrolls sideways. Use whenever writing or editing CSS, styling components or pages, choosing class names, adding tokens, or setting up the styles of a new app.
+description: CSS conventions: semantic styling only, no Tailwind or any utility-class framework, a fixed set of global stylesheets (tokens, reset, text, table, form, navigation, layout, feedback) in cascade layers, role-named design tokens with light-dark() theming in both a light and a dark theme plus a debug-only theme switch, single-column page content (no side panels unless Thomas asks), fluid responsive layout with rem font sizes, three em width bands and a page that never scrolls sideways. Use whenever writing or editing CSS, styling components or pages, choosing class names, adding tokens, or setting up the styles of a new app.
 ---
 
 # CSS conventions
@@ -14,25 +14,25 @@ Applies to any styling work: stylesheets, class names, component markup, tokens,
 - Never write `.mt-4`, `.flex`, `.text-sm`, `.w-full` or anything else that names appearance.
 - If a project already contains Tailwind, say so and propose removing it rather than adding to it.
 - No CSS-in-JS and no preprocessors (Sass, Less, Stylus); native CSS has nesting, custom properties and `color-mix()`.
-- No inline `style` attributes, except for a genuinely dynamic per-instance value such as a computed width.
+- No inline `style` attributes, except for a dynamic per-instance value such as a computed width.
 
 ## Style what the markup means
 
 Pick selectors in this order of preference:
 
-1. **Elements** — `button`, `table`, `nav a`, `summary`.
+1. Elements: `button`, `table`, `nav a`, `summary`.
    Correct HTML is the styling API.
-2. **Platform state** — `:disabled`, `:checked`, `:user-invalid`, `[open]`, `:hover`.
-3. **ARIA state and role** — `[aria-current]`, `[aria-sort]`, `[aria-invalid]`, `[aria-busy]`, `[role="alert"]`.
+2. Platform state: `:disabled`, `:checked`, `:user-invalid`, `[open]`, `:hover`.
+3. ARIA state and role: `[aria-current]`, `[aria-sort]`, `[aria-invalid]`, `[aria-busy]`, `[role="alert"]`.
    They belong in the markup for assistive technology anyway, so styling from them makes correct markup the cheap path.
-4. **`data-*` naming meaning**, only where HTML and ARIA can't say it — `data-action="destructive"`, `data-tone="warn"`, never `data-color="red"`.
-5. **Classes naming what a thing is** — `field-error`, `action-card`, `menu-label`.
+4. `data-*` naming meaning, only where HTML and ARIA can't say it: `data-action="destructive"`, `data-tone="warn"`, never `data-color="red"`.
+5. Classes naming what a thing is: `field-error`, `action-card`, `menu-label`.
    Use single hyphens (`.block`, `.block-element`, `.block-modifier`), never `__`.
-6. **IDs** — never, for styling.
+6. IDs: never, for styling.
 
 - If a component can't get the styling it needs, its HTML isn't saying what it means yet.
   Fix the markup instead of adding a hook.
-- No wrapper `<div>` unless layout genuinely needs it.
+- No wrapper `<div>` unless layout needs it.
 - Never encode a value in a name: `.warning`, not `.red-warning`.
 - Class names a third-party tool emits (e.g. highlight.js `hljs-*`) are an external contract; style them in their own sheet.
 - `a` is not a link; `a:any-link` is.
@@ -90,7 +90,7 @@ Pick selectors in this order of preference:
 
 ## Tokens
 
-- Every raw value — colour, size, space, radius, duration, font stack — lives in `tokens.css`.
+- Every raw value (colour, size, space, radius, duration, font stack) lives in `tokens.css`.
   A literal anywhere else is a bug.
 - A raw brand palette (`--floe-brown`, `--floe-blue`) may exist, but only `tokens.css` uses it.
   Every other sheet uses role tokens.
@@ -98,7 +98,7 @@ Pick selectors in this order of preference:
 - Scales use t-shirt steps: `--size-sm` … `--size-3xl`, `--space-3xs` … `--space-3xl`, `--radius-sm/md/lg/round`, `--duration-fast/base/slow`.
 - Layout sizes are tokens too: `--page-width`, `--page-gutter`, `--tap-target`, `--layer-sticky`.
 - Media queries can't read custom properties, so breakpoints are the one literal allowed outside tokens.
-  They are the fixed set in "Responsive" below.
+  They are the fixed set in [Responsive](#responsive).
 
 ### Theming and derived colours
 
@@ -117,7 +117,6 @@ Pick selectors in this order of preference:
 - A page's content is one column: its sections stack top to bottom (for example a group list, then search, then results).
   Never split the content area into main content plus a side panel or `aside` column unless Thomas asks for it.
   The app's navigation bar beside the content is fine.
-
 - Containers space their children with `> * + * { margin-block-start: var(--flow, var(--space-md)); }`.
   Children never set their own outer margins.
 - Grid for two dimensions, flexbox for one, `gap` between items.
@@ -146,7 +145,7 @@ Every surface works from 320px wide to widescreen.
 
   Write mobile first: base rules are the narrow band and the queries only add.
   Use the range syntax shown, and don't add a fourth band without asking Thomas.
-- **The page never scrolls horizontally.**
+- The page never scrolls horizontally.
   Wide content (tables, code, diagrams) scrolls inside its own container.
 - Write grid tracks as `minmax(0, 1fr)`, never a bare `1fr`.
 - Write auto-fit grids as `repeat(auto-fit, minmax(min(24rem, 100%), 1fr))`.

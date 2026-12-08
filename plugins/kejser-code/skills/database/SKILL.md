@@ -1,17 +1,23 @@
 ---
 name: database
-description: Conventions for new databases used by applications (existing databases keep their conventions and names) — engine choice, schema and naming, keys, types, migrations, and how queries live in code. PARTLY PLACEHOLDER: engines, naming, types and NULL rules are settled; the rest is TBD. Use whenever creating or changing a database schema, writing a migration, choosing a database engine, or modelling tables for an application or warehouse.
+description: Conventions for new databases used by applications (existing databases keep their conventions and names): engine choice, schema and naming, keys, types, migrations, and how queries live in code. PARTLY PLACEHOLDER: engines, naming, types and NULL rules are settled; the rest is TBD. Use whenever creating or changing a database schema, writing a migration, choosing a database engine, or modelling tables for an application or warehouse.
 ---
 
 # Database conventions
 
-How databases are chosen, modelled and evolved in Thomas's projects. For designing SQL syntax inside a database engine, see `kejser-code:sql-design`.
+How Thomas's projects choose, model and evolve databases.
+For designing SQL syntax inside a database engine, see `kejser-code:sql-design`.
 
-> **⚠️ Partly placeholder.** Sections marked *TBD* are not decided yet. Where one applies, do not guess — ask Thomas, then send it to the `Skills` agent (see `kejser-code:skill-updates`).
+> **Partly placeholder.**
+> Sections marked *TBD* are not decided yet.
+> Where one applies, don't guess: ask Thomas, then send the answer to the `Skills` agent (see `kejser-code:skill-updates`).
 
 ## Scope: new databases only
 
-These conventions apply when creating a **new** database. A database that already exists, and that data or code already refers to, keeps its existing conventions and names. Do not rename its tables or columns, re-key it, retype it, remove its NULLs or move its queries to `.sql` files to make it match this skill. New tables in an existing database follow that database's existing style.
+- These conventions apply when creating a new database.
+- A database that already exists, and that data or code already refers to, keeps its existing conventions and names.
+  Don't rename its tables or columns, re-key it, retype it, remove its NULLs or move its queries to `.sql` files to make it match this skill.
+- New tables in an existing database follow that database's existing style.
 
 ## What's settled
 
@@ -19,42 +25,50 @@ These conventions apply when creating a **new** database. A database that alread
 
 - **SQLite** is the default for transactional application data.
 - **DuckDB** is the default for local analytics, staging and reporting data.
-  From Node, use the `duckdb-access` package (github.com/thomaskejser/duckdb-access): `npm i github:thomaskejser/duckdb-access#v0.1.0 @duckdb/node-api`. Don't write your own connection code.
+  From Node, use the `duckdb-access` package (github.com/thomaskejser/duckdb-access): `npm i github:thomaskejser/duckdb-access#v0.1.0 @duckdb/node-api`.
+  Don't write your own connection code.
 
 ### Naming
 
-- Table names are **singular**, lowercase, words joined by underscores: `customer`, `order_line`, not `Customers` or `orderLines`.
-- ID columns are named **`<table>_id`** — the primary key of `customer` is `customer_id`, and a column referencing it elsewhere is also `customer_id`. Never a bare `id`.
-- The column holding a row's **display name is named after the table**: `customer` has a column `customer` with the name shown for that customer. Never `name`, `title` or `label`.
-- A `TIMESTAMP` or `TIMESTAMPTZ` column ends in **`_time`**: `measured_time`, `submit_time`, `created_time`. Never a bare `measured`, `created_at` or `timestamp`.
+- Table names are singular, lowercase, words joined by underscores: `customer`, `order_line`, not `Customers` or `orderLines`.
+- ID columns are named `<table>_id`: the primary key of `customer` is `customer_id`, and a column referencing it elsewhere is also `customer_id`.
+  Never a bare `id`.
+- The column holding a row's display name is named after the table: `customer` has a column `customer` with the name shown for that customer.
+  Never `name`, `title` or `label`.
+- A `TIMESTAMP` or `TIMESTAMPTZ` column ends in `_time`: `measured_time`, `submit_time`, `created_time`.
+  Never a bare `measured`, `created_at` or `timestamp`.
 - A database engine's own system views and catalog columns follow the naming in `kejser-code:sql-design`.
 
 ### Keys
 
-- Primary keys are **surrogate integer** keys (`<table>_id`, `BIGINT`). The database generates them where it can (a sequence, identity column or similar). Where it cannot — as in SQLite, where a `BIGINT` key does not auto-assign — the app generates them. Don't switch to `INTEGER PRIMARY KEY` to get SQLite's rowid behaviour.
-- **Natural keys** are declared as a secondary **`UNIQUE` index**, never as the primary key.
+- Primary keys are surrogate integer keys (`<table>_id`, `BIGINT`).
+  The database generates them where it can (a sequence, identity column or similar).
+  Where it cannot, as in SQLite, where a `BIGINT` key does not auto-assign, the app generates them.
+  Don't switch to `INTEGER PRIMARY KEY` to get SQLite's rowid behaviour.
+- Natural keys are declared as a secondary `UNIQUE` index, never as the primary key.
 
 ### Types
 
 Use only these:
 
-| Kind                                                                  | Type                                                                     |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Whole numbers                                                         | `BIGINT` — never `INT`, `INTEGER`, `SMALLINT`, `TINYINT` or similar      |
-| Floating point                                                        | `DOUBLE` — never `FLOAT` or `REAL`                                       |
-| Exact numbers (money, quantities with fixed scale)                    | `DECIMAL`                                                                |
-| Text                                                                  | `TEXT` — never `VARCHAR(n)`, `CHAR(n)` or any length-limited string type |
-| A moment in time: events, audit times (`submit_time`, `created_time`) | `TIMESTAMPTZ`, holding UTC                                               |
-| A wall-clock time that only means something in a place's time zone    | `TIMESTAMP`                                                              |
+| Kind                                                                  | Type                                                                    |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Whole numbers                                                         | `BIGINT`, never `INT`, `INTEGER`, `SMALLINT`, `TINYINT` or similar      |
+| Floating point                                                        | `DOUBLE`, never `FLOAT` or `REAL`                                       |
+| Exact numbers (money, quantities with fixed scale)                    | `DECIMAL`                                                               |
+| Text                                                                  | `TEXT`, never `VARCHAR(n)`, `CHAR(n)` or any length-limited string type |
+| A moment in time: events, audit times (`submit_time`, `created_time`) | `TIMESTAMPTZ`, holding UTC                                              |
+| A wall-clock time that only means something in a place's time zone    | `TIMESTAMP`                                                             |
 
 - Where the engine has `TIMESTAMPTZ`, every timestamp meant to be in UTC uses it.
 - Plain `TIMESTAMP` is only for times that depend on a time zone's context, such as when the sun rises in Estonia.
 
 ### NULL and defaults
 
-- **Avoid `NULL`.** Columns are `NOT NULL` with a sensible `DEFAULT` unless the absence of a value genuinely means something different from every possible default.
-- A date meaning "infinitely into the future" (e.g. `valid_to` on a current row) is **`9999-12-31`**, never `NULL`.
-- Where `NULL` is allowed, it must stay distinguishable from empty, zero and the default — in the schema and in the code that reads it.
+- Avoid `NULL`.
+  Columns are `NOT NULL` with a sensible `DEFAULT` unless the absence of a value means something different from every possible default.
+- A date meaning "infinitely into the future" (e.g. `valid_to` on a current row) is `9999-12-31`, never `NULL`.
+- Where `NULL` is allowed, it stays distinguishable from empty, zero and the default, in the schema and in the code that reads it.
 
 ### Example
 
@@ -83,17 +97,17 @@ Thomas: "I want schema files to live in a schema/ directory, the sql/ directory 
 
 ### Query access from apps
 
-Apps always execute **raw SQL read from `.sql` files** — no ORM, no query builder, no SQL assembled from strings in host-language code. To change a query, edit its `.sql` file.
-
-Never an ORM, in any language, with no exception for prototypes (see `kejser-code:language-choice`).
-Logic over data belongs in SQL rather than in host-language loops over fetched rows.
-Stored procedures, where the engine has them, are used only to cut round trips or to run a complex transaction as one unit inside the database.
-
-A file may contain parameters that are filled in at execution time. Use named placeholders written `$customer_id` — both SQLite and DuckDB accept that form — and bind values through the driver; never splice values into the SQL text.
-A parameter is always a value; it cannot supply a table or column name.
-
-Where a query must take a table or column name at run time, the name enters the program as an identifier type and the SQL is rendered by one typed builder that quotes it (see "Domain types at the boundary" in `kejser-code:code-style`).
-Never a plain string quoted inside each query.
+- Apps always execute raw SQL read from `.sql` files.
+  To change a query, edit its `.sql` file.
+- No ORM, in any language, with no exception for prototypes (see `kejser-code:language-choice`).
+  No query builder, and no SQL assembled from strings in host-language code.
+- Logic over data belongs in SQL rather than in host-language loops over fetched rows.
+- Use stored procedures, where the engine has them, only to cut round trips or to run a complex transaction as one unit inside the database.
+- A file may contain parameters that are filled in at execution time.
+  Use named placeholders written `$customer_id` (SQLite and DuckDB both accept that form) and bind values through the driver; never splice values into the SQL text.
+- A parameter is always a value; it cannot supply a table or column name.
+- Where a query must take a table or column name at run time, the name enters the program as an identifier type and one typed builder renders the SQL and quotes it (see "Domain types at the boundary" in `kejser-code:code-style`).
+  Never a plain string quoted inside each query.
 
 ```sql
 -- customer-by-id.sql
@@ -103,26 +117,29 @@ WHERE customer_id = $customer_id
   AND valid_to = '9999-12-31';
 ```
 
-## TBD — fill in before relying on this skill
+## TBD: fill in before relying on this skill
 
-- **Naming** — other column names; index naming; schema/namespace layout
-- **Types** — booleans; enums vs lookup tables; JSON columns
-- **Constraints** — check constraints; foreign keys enforced or not (SQLite needs `PRAGMA foreign_keys = ON` per connection)
-- **Warehouse modelling** — staging/`dw` layering (loading itself is in `kejser-code:etl`), star schema vs wide tables, naming of facts and dimensions
-- **Migrations** — tool, file naming, forward-only or reversible, where they run relative to the app deploy
-- **Connection handling** — pooling, pragmas set per connection, transactions
-- **Indexing and performance** — when to index, how to verify a plan
-- **Test data** — fixtures, seeding, synthetic data
+- Naming: other column names; index naming; schema/namespace layout
+- Types: booleans; enums vs lookup tables; JSON columns
+- Constraints: check constraints; foreign keys enforced or not (SQLite needs `PRAGMA foreign_keys = ON` per connection)
+- Warehouse modelling: staging/`dw` layering (loading itself is in `kejser-code:etl`), star schema vs wide tables, naming of facts and dimensions
+- Migrations: tool, file naming, forward-only or reversible, where they run relative to the app deploy
+- Connection handling: pooling, pragmas set per connection, transactions
+- Indexing and performance: when to index, how to verify a plan
+- Test data: fixtures, seeding, synthetic data
 
 ## SQLite caveats for these type rules
 
 SQLite maps declared types to storage affinities, so the type list above behaves differently there:
 
-- `BIGINT PRIMARY KEY` is **not** an alias for the rowid — only the exact spelling `INTEGER PRIMARY KEY` is. A `BIGINT` key does not auto-assign values, so the app generates them (see Keys).
-- `DECIMAL` gets NUMERIC affinity and is stored as an integer or 8-byte float — it is **not** exact. Exact money needs integer minor units or `TEXT`.
+- `BIGINT PRIMARY KEY` is not an alias for the rowid; only the exact spelling `INTEGER PRIMARY KEY` is.
+  The app generates `BIGINT` keys (see [Keys](#keys)).
+- `DECIMAL` gets NUMERIC affinity and is stored as an integer or 8-byte float, so it is not exact.
+  Exact money needs integer minor units or `TEXT`.
 - SQLite has no `TIMESTAMPTZ` or `TIMESTAMP` type; how to store timestamps there is not decided yet, so ask Thomas.
-- `STRICT` tables accept only `INT`, `INTEGER`, `REAL`, `TEXT`, `BLOB`, `ANY` — the type list above cannot be used in a `STRICT` table.
+- `STRICT` tables accept only `INT`, `INTEGER`, `REAL`, `TEXT`, `BLOB`, `ANY`, so the type list above cannot be used in a `STRICT` table.
 
 ## Updating this skill
 
-When a convention is decided, send it to the `Skills` agent (see `kejser-code:skill-updates`). It replaces the *TBD* bullet with the concrete rule and moves it into "What's settled".
+When a convention is decided, send it to the `Skills` agent (see `kejser-code:skill-updates`).
+The agent replaces the *TBD* bullet with the concrete rule and moves it into [What's settled](#whats-settled).

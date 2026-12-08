@@ -7,8 +7,8 @@ description: Thomas's Rust conventions. PLACEHOLDER: settled so far are fully se
 
 Builds on `kejser-code:code-style`.
 
-> **⚠️ Placeholder.** Sections marked *TBD* are not decided yet.
-> Where one applies, do not guess: ask Thomas, then send the answer to the `Skills` agent (see `kejser-code:skill-updates`).
+> **Placeholder.** Sections marked *TBD* are not decided yet.
+> Where one applies, don't guess: ask Thomas, then send the answer to the `Skills` agent (see `kejser-code:skill-updates`).
 
 ## Self-contained binaries
 
@@ -31,11 +31,11 @@ No installer, no runtime to install first, no `.dll`, `.so` or `.dylib` shipped 
   rustflags = ["-C", "target-feature=+crt-static"]
   ```
 
-- macOS can't link `libSystem` statically; that and Apple's frameworks are part of the OS, so they are allowed.
+- macOS can't link `libSystem` statically; it and Apple's frameworks are part of the OS, so they are allowed.
 
 ### Dependencies
 
-- A crate that wraps a C library is built with that library compiled in, using its `bundled` or `vendored` feature: `rusqlite` and `duckdb` with `bundled`.
+- Build a crate that wraps a C library with that library compiled in, through its `bundled` or `vendored` feature: `rusqlite` and `duckdb` with `bundled`.
 - TLS uses `rustls`, never OpenSSL or the platform's native TLS.
   Turn off a crate's default TLS backend when it isn't rustls.
 - A dependency that can only link a system library needs Thomas's OK before it is added.
@@ -49,7 +49,7 @@ No installer, no runtime to install first, no `.dll`, `.so` or `.dylib` shipped 
 
 - Every Windows API call goes through Microsoft's own bindings:
   - [`windows`](https://crates.io/crates/windows) by default, and always for COM and WinRT; it wraps results in `windows::core::Result`.
-  - [`windows-sys`](https://crates.io/crates/windows-sys) for plain Win32 C functions when the crate needs nothing more; it is raw `unsafe` bindings that compile faster.
+  - [`windows-sys`](https://crates.io/crates/windows-sys) for plain Win32 C functions when the crate needs nothing more; they are raw `unsafe` bindings that compile faster.
 - Never `winapi` (unmaintained) or hand-written `extern "system"` blocks.
 - Enable only the API namespaces the code uses:
 
@@ -61,16 +61,16 @@ No installer, no runtime to install first, no `.dll`, `.so` or `.dylib` shipped 
 - Windows-only code lives in its own module behind `#[cfg(windows)]`, so the crate still builds on every other platform.
 - Keep `unsafe` blocks to the API call itself, and wrap each call in a safe function that returns `Result`.
 
-## TBD — fill in before relying on this skill
+## TBD: fill in before relying on this skill
 
-- **Toolchain**: edition, minimum Rust version, `rust-toolchain.toml`.
-- **Formatting and lints**: `rustfmt` settings, Clippy level, warnings as errors.
-- **Errors**: `thiserror`, `anyhow`, or plain enums; where each applies.
-- **Command line**: argument parsing crate and conventions.
-- **Async**: whether to use an async runtime, and which.
-- **Release profile**: LTO, `codegen-units`, `strip`, `panic`.
-- **Cross-compiling and CI**: how the per-platform binaries are built and published.
-- **Testing**: unit, integration and snapshot test conventions.
+- Toolchain: edition, minimum Rust version, `rust-toolchain.toml`.
+- Formatting and lints: `rustfmt` settings, Clippy level, warnings as errors.
+- Errors: `thiserror`, `anyhow`, or plain enums; where each applies.
+- Command line: argument parsing crate and conventions.
+- Async: whether to use an async runtime, and which.
+- Release profile: LTO, `codegen-units`, `strip`, `panic`.
+- Cross-compiling and CI: how the per-platform binaries are built and published.
+- Testing: unit, integration and snapshot test conventions.
 
 ## Updating this skill
 

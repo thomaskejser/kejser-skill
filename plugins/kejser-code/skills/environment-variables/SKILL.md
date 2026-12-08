@@ -1,6 +1,6 @@
 ---
 name: environment-variables
-description: How Thomas's projects name, store, set and read environment variables, including secrets such as passwords and tokens — <PREFIX>_<NAME> names, values kept in ~/.zshenv on macOS and Linux and in the user environment on Windows (set through the system API), agents setting them only when Thomas asks, optional git-ignored .env files, and code that fails loudly on a missing variable. Use whenever a project needs a credential, secret, token, password, host or other setting from the environment, whenever Thomas asks to set, change or remove an environment variable, or when writing code or scripts that read one.
+description: How Thomas's projects name, store, set and read environment variables, including secrets such as passwords and tokens: <PREFIX>_<NAME> names, values kept in ~/.zshenv on macOS and Linux and in the user environment on Windows (set through the system API), agents setting them only when Thomas asks, optional git-ignored .env files, and code that fails loudly on a missing variable. Use whenever a project needs a credential, secret, token, password, host or other setting from the environment, whenever Thomas asks to set, change or remove an environment variable, or when writing code or scripts that read one.
 ---
 
 # Environment variables
@@ -23,7 +23,7 @@ They never live in the repo.
 
 - A git-ignored `.env` in a project is optional.
   When both are set, the shell's value wins: load `.env` with Node's `--env-file-if-exists`, which never overrides the environment.
-- Never in the repo, a committed `.env`, `config.json`, or a variable that ends up in a client build.
+- Values never go in the repo, a committed `.env`, `config.json`, or a variable that ends up in a client build.
 
 ## Setting them
 
