@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: How Thomas wants everything written, in chat and in files — the main point first, plain everyday words, active voice, concrete facts instead of puffery, no AI writing tropes (promotional adjectives, "not just X but Y", rule of three, boilerplate openings and endings), consistent terms, sparing bold; and for Markdown files: one sentence per line, tables padded so the source reads as a grid, intent stated in bullets rather than long prose, a single top-level # header, references to other documents and sections as relative links rather than bare file names, uppercase file names with a lowercase .md extension, and describing the current state rather than history. Use whenever writing prose a person or agent will read — chat replies, reports, summaries, commit messages, PR descriptions, messages to other sessions, error messages, UI text, code comments — and whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
+description: How Thomas wants everything written, in chat and in files. For all prose: the main point first, plain everyday words, active voice, concrete facts instead of puffery, one name per thing, no em dashes, sparing bold, and none of the AI writing tropes (promotional adjectives, "not just X but Y", groups of three, boilerplate openings and endings). For Markdown files also: one sentence per line, tables padded into a grid, bullets rather than long prose, a single top-level # heading, relative links to other documents and sections, uppercase file names with a lowercase .md extension, and the current state rather than history. Use whenever writing anything a person or agent will read (chat replies, reports, summaries, commit messages, PR descriptions, messages to other sessions, error messages, UI text, code comments) and whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
 ---
 
 # Writing and Markdown files
@@ -30,9 +30,12 @@ description: How Thomas wants everything written, in chat and in files — the m
   Drop "might potentially" and "in certain situations"; never invent plausible specifics to fill a gap.
 - Describe the actual mechanism in literal terms, without analogies or metaphors.
 - Name the thing a pronoun points at when the reader could guess wrong: "this lock", not "this".
+- Never use an em dash (—).
+  Use a period, comma, colon or parentheses instead.
+  Thomas's own words, quoted, keep their punctuation.
 - Keep formatting plain.
   Bold marks only a term the reader must find while scanning, never emphasis on ordinary words.
-  No emoji, headings in sentence case, straight quotes.
+  Use no emoji, sentence case in headings, and straight quotes.
 - A commit message or PR title says what the change does, in a short imperative line: "Add user authentication with error handling".
 
 ## AI tropes
@@ -61,8 +64,7 @@ Don't ban a word mechanically: if it names a real thing, keep it.
 
 - Every sentence starts on a new line.
 - A paragraph is consecutive lines; a blank line separates paragraphs.
-- Rendered output is unchanged, since Markdown joins adjacent lines into one paragraph.
-- Diffs then show exactly which sentence changed.
+- Markdown joins adjacent lines into one paragraph, so the rendered output is unchanged and diffs show exactly which sentence changed.
 - In a list item, a second sentence goes on its own line, indented to align with the item's text:
 
   ```markdown
@@ -93,8 +95,8 @@ Don't ban a word mechanically: if it names a real thing, keep it.
 
 - State intent in bullets: what the thing is for, what to do, what not to do.
 - Each bullet carries one point.
-- Lead with the claim; follow with the reason only when it isn't obvious.
-- Prose is for short context — one to three sentences under a heading, not paragraphs.
+- In a bullet, the claim comes first; the reason follows only when it isn't obvious.
+- Prose is for short context: one to three sentences under a heading, not paragraphs.
 - Prefer a table when bullets would repeat the same attributes for several items.
 
 ## Present tense, current state
@@ -110,10 +112,10 @@ Thomas: "please use links between documents so I can navigate them too (instead 
 
 - A reference to another Markdown file is a relative link: `[CACHE_DISK.md](CACHE_DISK.md)`, `[the design](../DESIGN.md)`.
 - A reference to a section links to its heading anchor: `[Memory budget](DESIGN.md#memory-budget)`.
-- Never a bare file name or a quoted section name in prose, such as "see DESIGN.md" or "(CACHE_INDEX.md, Concurrency)".
+- Never write a bare file name or a quoted section name in prose, such as "see DESIGN.md" or "(CACHE_INDEX.md, Concurrency)".
 - `TODO.md`, source files and folders in the same repo are linked the same way: `[cache.rs](../src/cache.rs)`.
 - Links are relative to the file they are in, never absolute paths or URLs to the repo's own files.
-- Code spans stay plain where the text names a path as a value, such as a command argument or a config entry, rather than pointing the reader to the file.
+- A path given as a value, such as a command argument or a config entry, stays a code span, not a link.
 
 ## File names
 
