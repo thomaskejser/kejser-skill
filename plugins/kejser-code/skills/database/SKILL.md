@@ -49,6 +49,8 @@ For designing SQL syntax inside a database engine, see `kejser-code:sql-design`.
 
 ### Types
 
+SQL type names are written in uppercase: `BIGINT`, `TEXT`, `TIMESTAMPTZ`.
+
 Use only these:
 
 | Kind                                                                  | Type                                                                    |
@@ -68,6 +70,7 @@ Use only these:
 - Avoid `NULL`.
   Columns are `NOT NULL` with a sensible `DEFAULT` unless the absence of a value means something different from every possible default.
 - A date meaning "infinitely into the future" (e.g. `valid_to` on a current row) is `9999-12-31`, never `NULL`.
+- `altered_time` on an object that was never altered is `NULL` (see `kejser-code:sql-design`).
 - Where `NULL` is allowed, it stays distinguishable from empty, zero and the default, in the schema and in the code that reads it.
 
 ### Example

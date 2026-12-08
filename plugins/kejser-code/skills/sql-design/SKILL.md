@@ -1,6 +1,6 @@
 ---
 name: sql-design
-description: How Thomas designs SQL surfaces and writes SQL: established statement forms, presence semantics, precise SQLSTATEs, rejecting unsupported syntax, naming of system views and catalog columns (singular views, _log history views, identity columns named after the object, <object>_id keys, created_time and altered_time as timestamptz, UPPERCASE enum values), SQL kept in .sql files. Use when designing SQL syntax, utility statements, system views or catalog tables for a database engine, mapping an API onto SQL, writing SQL-facing error handling, or deciding where SQL text lives in an application.
+description: How Thomas designs SQL surfaces and writes SQL: established statement forms, presence semantics, precise SQLSTATEs, rejecting unsupported syntax, naming of system views and catalog columns (singular views, _log history views, identity columns named after the object, <object>_id keys, created_time and altered_time as TIMESTAMPTZ, UPPERCASE enum values), SQL kept in .sql files. Use when designing SQL syntax, utility statements, system views or catalog tables for a database engine, mapping an API onto SQL, writing SQL-facing error handling, or deciding where SQL text lives in an application.
 ---
 
 # SQL design
@@ -53,16 +53,17 @@ How a database engine names the views and columns it exposes about itself.
 
 ### Timestamps
 
-- All timestamps are `timestamptz`.
+- All timestamps are `TIMESTAMPTZ`.
 - Every timestamp column ends in `_time` (see `kejser-code:database`).
 - `created_time` is when the object was created.
 - `altered_time` is when it was last altered, and `NULL` if it never was.
+  This is a deliberate exception to avoiding `NULL` (see `kejser-code:database`): no default value can mean "never altered".
 - Every view has both by default.
   Append-only logs, whose rows are never altered, leave them out.
 
 ### Enum-style values
 
-- Columns holding enum-style values are `text`, and the values are UPPERCASE: `ICEBERG_REST`.
+- Columns holding enum-style values are `TEXT`, and the values are UPPERCASE: `ICEBERG_REST`.
 
 ### Standard views
 
@@ -78,4 +79,3 @@ Cover each statement's success, every clause and modifier, absence, conflict, an
   To change a query, edit its `.sql` file.
 - DDL goes in `schema/` and queries in `sql/` (see `kejser-code:database`).
 - A table or column name chosen at run time is an identifier type, quoted by one typed builder, never a string escaped where it is used (see `kejser-code:code-style`).
-- DuckDB is the default engine for local analytics, staging and reporting.

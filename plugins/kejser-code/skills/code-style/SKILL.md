@@ -138,6 +138,7 @@ After finishing a new feature or reworking one, go back over every file the work
 
   - Measurements has a `### Stack traces` subsection holding profiles with call stacks.
   - The detailed sections of the design follow them.
+  - A `## Settings` section, listing the settings the design adds, comes last.
 - When you hit a constraint, write it down where the next author will read it (e.g. `docs/LIMITATIONS.md`) rather than leaving it to be rediscovered.
 - Every project has a `TODO.md` at its root, listing work Thomas has parked for later.
   - Add an item when Thomas parks something, or when work is deliberately left out of the current change.
