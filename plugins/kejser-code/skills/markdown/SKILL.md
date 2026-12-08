@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: How Thomas wants everything written, in chat and in files. For all prose: the main point first, plain everyday words, active voice, concrete facts instead of puffery, one name per thing, no em dashes, sparing bold, and none of the AI writing tropes (promotional adjectives, "not just X but Y", groups of three, boilerplate openings and endings). For Markdown files also: one sentence per line, tables padded into a grid, bullets rather than long prose, a single top-level # heading, relative links to other documents and sections, uppercase file names with a lowercase .md extension, and the current state rather than history. Use whenever writing anything a person or agent will read (chat replies, reports, summaries, commit messages, PR descriptions, messages to other sessions, error messages, UI text, code comments) and whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
+description: How Thomas wants everything written, in chat and in files. For all prose: the main point first, plain everyday words, active voice, concrete facts instead of puffery, qualifications in their own sentences, no sentence whose end contradicts its start, one name per thing, no em dashes, sparing bold, and none of the AI writing tropes (promotional adjectives, "not just X but Y", groups of three, boilerplate openings and endings). For Markdown files also: one sentence per line, tables padded into a grid, bullets rather than long prose, a single top-level # heading, relative links to other documents and sections, uppercase file names with a lowercase .md extension, and the current state rather than history. Use whenever writing anything a person or agent will read (chat replies, reports, summaries, commit messages, PR descriptions, messages to other sessions, error messages, UI text, code comments) and whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
 ---
 
 # Writing and Markdown files
@@ -26,6 +26,10 @@ description: How Thomas wants everything written, in chat and in files. For all 
   An established technical term is fine when it is the most precise word; define it if the reader may not know it.
   Never invent jargon, shorthand, or hyphenated compounds that no dictionary has.
 - Once something has a name, keep using that name; don't vary it for elegance.
+- State the claim in one sentence and put its qualifications in the sentences after it, not inside it.
+  Bertrand Russell: "if you want to make a statement with a great many qualifications, put some of the qualifications in separate sentences."
+- Never let the start of a sentence set up an expectation its end contradicts.
+  Put "not", "except", "unless" and "only if" early, so the reader never takes in a claim the sentence later withdraws.
 - Hedge only real uncertainty, and say what is unknown.
   Drop "might potentially" and "in certain situations"; never invent plausible specifics to fill a gap.
 - Describe the actual mechanism in literal terms, without analogies or metaphors.
