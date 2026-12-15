@@ -1,19 +1,19 @@
 ---
 name: markdown
-description: How Thomas wants everything written, in chat and in files. For all prose: the main point first, plain everyday words, active voice, concrete facts instead of puffery, qualifications in their own sentences, no sentence whose end contradicts its start, one name per thing, no em dashes, sparing bold, and none of the AI writing tropes (promotional adjectives, "not just X but Y", groups of three, boilerplate openings and endings). For Markdown files also: one sentence per line, tables padded into a grid, bullets rather than long prose, a single top-level # heading, relative links to other documents and sections, uppercase file names with a lowercase .md extension, and the current state rather than history. Use whenever writing anything a person or agent will read (chat replies, reports, summaries, commit messages, PR descriptions, messages to other sessions, error messages, UI text, code comments) and whenever creating or editing any .md file, including README.md, CLAUDE.md, AGENTS.md, SKILL.md and docs/.
+description: How Thomas wants everything written: main point first, plain words, active voice, concrete facts, no AI writing tropes, and for Markdown files one sentence per line, padded tables and relative links. Use whenever writing prose a person or agent will read, and whenever creating or editing any .md file.
 ---
 
 # Writing and Markdown files
 
 - [Prose](#prose) and [AI tropes](#ai-tropes) apply to everything written: chat replies, reports, commit messages, PR descriptions, messages to other sessions, error messages, UI text, code comments and `.md` files.
-- The sections after them apply to `.md` files only: READMEs, `CLAUDE.md`/`AGENTS.md`, `SKILL.md`, and anything under `docs/`.
+- The sections after them apply to `.md` files only, including, but limited to: READMEs, `CLAUDE.md`/`AGENTS.md`, `SKILL.md`.
 
 ## Prose
 
 - Lead with the main point.
   The conclusion, answer or decision comes first; the background follows.
 - Write for a reader who lacks the context.
-  Say briefly what the problem was before saying what changed, without retelling the history.
+  Say briefly what the problem was before saying what changed.
 - Every sentence states a fact, gives an instruction, names a decision, or helps the reader act.
   Delete a sentence that only sounds helpful.
 - Use active voice, with the actor first: "The server rejects the token", not "The token is rejected by the server".
@@ -22,9 +22,9 @@ description: How Thomas wants everything written, in chat and in files. For all 
 - Be concrete: numbers, names, files and measured results instead of abstractions.
   "Cache entries expire after 10 minutes", not "The system improves freshness".
 - Omit needless words: "It is important to note that", "in order to", recap sentences, generic transitions.
-- Use plain everyday words.
+- Use plain, everyday words.
   An established technical term is fine when it is the most precise word; define it if the reader may not know it.
-  Never invent jargon, shorthand, or hyphenated compounds that no dictionary has.
+  Never invent jargon, shorthand, or hyphenated compounds that not listed in a dictionary.
 - Once something has a name, keep using that name; don't vary it for elegance.
 - State the claim in one sentence and put its qualifications in the sentences after it, not inside it.
   Bertrand Russell: "if you want to make a statement with a great many qualifications, put some of the qualifications in separate sentences."
@@ -36,7 +36,6 @@ description: How Thomas wants everything written, in chat and in files. For all 
 - Name the thing a pronoun points at when the reader could guess wrong: "this lock", not "this".
 - Never use an em dash (—).
   Use a period, comma, colon or parentheses instead.
-  Thomas's own words, quoted, keep their punctuation.
 - Keep formatting plain.
   Bold marks only a term the reader must find while scanning, never emphasis on ordinary words.
   Use no emoji, sentence case in headings, and straight quotes.
@@ -66,7 +65,7 @@ Don't ban a word mechanically: if it names a real thing, keep it.
 
 ## One sentence per line
 
-- Every sentence starts on a new line.
+- Every sentence starts on a new line in MD files
 - A paragraph is consecutive lines; a blank line separates paragraphs.
 - Markdown joins adjacent lines into one paragraph, so the rendered output is unchanged and diffs show exactly which sentence changed.
 - In a list item, a second sentence goes on its own line, indented to align with the item's text:
@@ -108,20 +107,31 @@ Don't ban a word mechanically: if it names a real thing, keep it.
 - A Markdown file describes what the code does now, not how it got there.
 - No changelog sections, "previously…", "now uses…", or dated update notes.
 - When the code changes, rewrite the affected text instead of appending to it.
-- History lives in git (see `kejser-code:code-style`).
+- History lives in git, not in prose.
 
-## Links between files
+## Standard Files
 
-Thomas: "please use links between documents so I can navigate them too (instead of using the name of the document)".
+- A directory with a library contains one or more of these standard Markdown files, each with a single top-level heading:
+  - `README.md` describes the library's purpose and how to use it.
+  - `DESIGN.md` describes the high level design decisions and rationale.
+  - `DESIGN-<topic>.md` describes a specific design topic in detail.
+    Linked to via a table or section in `DESIGN.md`.
+  - `TODO.md` lists tasks and ideas for future work.
+    Agents may park context here for revisiting later
+    - While designing and iterating locally, this file may be kept out of git commits.
+
+## Keep files Small
+
+- Markdown files should be small enough to read quick quickly and not bloat agent context.
+- Prefer cross linking between files over creating larger files
+
+## Link and reference rules
 
 - A reference to another Markdown file is a relative link: `[CACHE_DISK.md](CACHE_DISK.md)`, `[the design](../DESIGN.md)`.
 - A reference to a section links to its heading anchor: `[Memory budget](DESIGN.md#memory-budget)`.
 - Never write a bare file name or a quoted section name in prose, such as "see DESIGN.md" or "(CACHE_INDEX.md, Concurrency)".
-- `TODO.md`, source files and folders in the same repo are linked the same way: `[cache.rs](../src/cache.rs)`.
 - Links are relative to the file they are in, never absolute paths or URLs to the repo's own files.
-- A path given as a value, such as a command argument or a config entry, stays a code span, not a link.
 - A skill refers to another skill by its name, `kejser-code:database`, and to a section of it by name in quotes, because installed plugins don't keep the repo's folder layout.
-  Links within one skill's own folder are relative as above.
 
 ## File names
 
@@ -136,3 +146,8 @@ Thomas: "please use links between documents so I can navigate them too (instead 
 - Sections use `##`, subsections `###`.
   Don't skip levels.
 - In a file with YAML front matter, the `#` title comes right after it.
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

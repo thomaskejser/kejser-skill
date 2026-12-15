@@ -1,6 +1,6 @@
 ---
 name: collaboration
-description: How Thomas wants agents to work alongside Thomas and other agents: pulling and rebasing at session start and after idling, switching tasks by WIP-committing and changing branch in place (no extra worktrees, no stash), staging and committing in shared trees, commit authorship trailers, shared dev servers, reporting findings honestly, and handling credentials and production systems. Use at the start of every session, when resuming after a pause, before any git commit, when switching to another branch or task with uncommitted work, when several agents share a working tree, when reporting results or handing off work, and when touching credentials, clusters, or production.
+description: How agents work alongside Thomas and other agents: git pull and rebase, switching tasks, committing in shared trees, dev servers, honest reporting, credentials and production. Use at session start, after a pause, before any commit, when switching tasks, and when touching credentials or production.
 ---
 
 # Collaboration
@@ -29,7 +29,7 @@ description: How Thomas wants agents to work alongside Thomas and other agents: 
   Identify sessions with trailers: `Claude-Session: <url>`, plus `Claude-Author-Session: <url>` when the committer is not the author.
 - Don't explain a change you did not make.
   If you don't know why a change exists, say what it does and keep the message short.
-- History belongs in commit messages and design docs, not in code comments.
+- History belongs in commit messages, not in code comments.
 - Land large work as separable slices (e.g. definition, handler, integration) that still go in together.
 
 ## Switching tasks
@@ -69,9 +69,13 @@ When several agents work in one tree:
 ## Credentials and production
 
 - Never print, persist or echo credentials (tokens, PATs, JWTs, kubeconfigs).
-  Refer to where they live.
-  The one exception: when Thomas asks, an agent stores a value as an environment variable as `kejser-code:environment-variables` describes.
+  Refer to where they live pointing the other agent to environment variables
 - Default to read-only commands unless a change is explicitly requested.
   Confirm the active context (kube context, account, cluster) first; never substitute a different one, and don't start an interactive SSO login on your own.
 - Keep downloaded logs and captures outside the repo, and delete them when done.
 - Time-bound every query or scan against a live system.
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

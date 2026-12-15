@@ -1,13 +1,13 @@
 ---
 name: rust
-description: Thomas's Rust conventions. PLACEHOLDER: settled so far are fully self-contained binaries (static linking, musl on Linux, static CRT on Windows, bundled C libraries, rustls, assets compiled in) and Microsoft's windows or windows-sys crates for every Windows API call; the rest is TBD. Use whenever writing, editing, reviewing or building Rust code, Cargo.toml or .cargo/config.toml, or calling Windows APIs from Rust.
+description: Thomas's Rust conventions (partly placeholder): fully self-contained static binaries and Microsoft's windows crates for Windows APIs. Use whenever writing, reviewing or building Rust code or Cargo configuration.
 ---
 
 # Rust conventions
 
 Builds on `kejser-code:code-style`.
 
-> **Placeholder.** Sections marked *TBD* are not decided yet.
+> **Placeholder.** Sections marked _TBD_ are not decided yet.
 > Where one applies, don't guess: ask Thomas, then send the answer to the `Skills` agent (see `kejser-code:skill-updates`).
 
 ## Self-contained binaries
@@ -74,5 +74,6 @@ No installer, no runtime to install first, no `.dll`, `.so` or `.dylib` shipped 
 
 ## Updating this skill
 
-When a convention is decided, send it to the `Skills` agent.
-It replaces the *TBD* bullet with the concrete rule and moves it into the settled sections.
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.
+The skill agent replaces the matching *TBD* bullet with the concrete rule and moves it into the settled sections.

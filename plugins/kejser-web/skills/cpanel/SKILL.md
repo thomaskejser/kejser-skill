@@ -1,6 +1,6 @@
 ---
 name: cpanel
-description: Publishing a static site to cPanel shared hosting over FTPS: the build is zipped, uploaded with a one-shot PHP unpack script, and unpacked in the web root. Every deploy starts with a tagged, pushed commit, then a fresh build. Includes a ready-made deploy-cpanel.ts helper, the <PREFIX>_FTP_* / <PREFIX>_SITE_URL environment variables (kept in shell exports such as ~/.zshenv), and the .htaccess every site ships (extensionless URLs, 404 page, cPanel's PHP handler). Use whenever deploying, publishing or uploading a site to cPanel, shared hosting, Apache or an FTP server, setting up a deploy script or .htaccess for an adapter-static SvelteKit site, or choosing its deploy environment variables.
+description: Publishing a static site to cPanel shared hosting over FTPS with a ready-made deploy-cpanel.ts helper, its environment variables and the standard .htaccess. Use whenever deploying a site to cPanel, shared hosting or an FTP server.
 ---
 
 # Publishing to cPanel
@@ -138,3 +138,8 @@ ErrorDocument 404 /404.html
 - Unzipping overwrites and adds files; it never deletes files a previous build had.
   Remove stale files through cPanel's File Manager when a page or asset is retired.
 - The site is briefly half-updated while the zip unpacks.
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

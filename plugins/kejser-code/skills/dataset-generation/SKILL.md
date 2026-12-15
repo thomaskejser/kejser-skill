@@ -1,35 +1,22 @@
 ---
 name: dataset-generation
-description: Thomas's default design for dataset generators: programs that produce synthetic data for benchmarks, tests and demos. Every generator takes a variety of scale factors (SF1 as the base, linear growth, a larger SF only adds rows, users growing with the square root of SF), runs on DuckDB with every DuckDB process held under a 2 GB memory limit so one runs per core, draws every random value from a hash of a key so any slice generates alone and identically, plants needles that hold at every SF, writes JSON as VARIANT, splits work into small memory-bounded chunks, measures its own speed per chunk and per run, and scales out with a coordinator container that hands chunks to pull-based worker containers and does every commit. Use whenever creating, changing or reviewing a dataset generator, synthetic or benchmark data, test data at several sizes, anything that takes a scale factor, or distributed generation with workers.
+description: Thomas's default design for synthetic dataset generators: scale factors, DuckDB, deterministic hashed values, memory-bounded chunks, self-measured speed, and coordinator/worker scale-out. Use whenever creating, changing or reviewing a dataset generator, benchmark or test data, or anything that takes a scale factor.
 ---
 
 # Dataset generation
 
 A dataset generator is a program that produces synthetic data for benchmarks, tests and demos.
-The reference implementation is `agenttelemetry` in the `sql-arena-data` repo; read it before building a new generator.
 
-- [Thomas's rules](#thomass-rules) are settled.
-- [Default design](#default-design) is how the reference generator does it.
-  Follow it unless the dataset needs something else, and say so when you deviate.
-
-## Thomas's rules
-
-### Scale factors
+## Scale factors
 
 - Every generator takes a scale factor and supports a variety of them, not one fixed size: small ones for tests and CI, medium ones for development and demos, large ones for benchmarks.
 - The scale factor is an input to the generator, never a constant in its code.
-- Users grow with the square root of the scale factor (`user_id` scales with √SF), so a larger scale factor has more activity per user.
+- When the dataset contains a user dimension, it grows with the square root of the scale factor (`user_id` scales with √SF), so a larger scale factor has more activity per user.
+- Larger scale factors keep the same time ranges as lower ones, but with more data for each day
 
 ### Engine and memory
 
-- DuckDB generates the data.
-- Every DuckDB process stays under 2 GB of memory, so a generator machine runs one DuckDB per core.
-  - Each process sets `SET memory_limit = '2GB'` and `SET threads = 1` before generating.
-  - The 2 GB budget is the process's peak RSS, not only DuckDB's memory.
-    `memory_limit` bounds only DuckDB's buffer manager; the host process, extensions and allocator retention come on top.
-  - Chunks are sized so their peak memory stays below the limit without spilling to disk.
-  - A chunk that hits the limit is a bug in the chunk size; make chunks smaller, never raise the limit.
-- Generator machines have at least 2 GB of RAM per core plus headroom for the OS, e.g. EC2 m-family (4 GB per vCPU), not c-family (2 GB per vCPU).
+- DuckDB generates the data using the same rules of partitioning as in `kejser-skill:etl`
 
 ### Data types
 
@@ -38,17 +25,18 @@ The reference implementation is `agenttelemetry` in the `sql-arena-data` repo; r
 ### Chunks
 
 - Work is split into chunks small enough to bound the memory each one needs.
-  Prefer more, smaller chunks: the compactor cleans up the small files.
-- Generation is restartable from the last completed chunk.
+  Prefer more, smaller chunks and let the target database or compaction mechanism clean up
+- Generation should be restartable from the last completed chunk.
+- Keep a log file of already generated chunks
 
 ### Speed
 
 - Every generator measures its own speed as it generates, with no separate profiling step.
-- The numbers must show straight away whether a run is CPU-bound and using the whole machine or waiting on I/O, and how long it will take.
+- The numbers must show straight away whether a run is CPU-bound and using the whole machine or waiting on I/O, and how long generation will take
 
 ### Distributed generation
 
-- Two containers:
+- Two containers are used
   - a **coordinator**, which holds the list of every chunk to generate and serves the web interface;
   - a **worker**, which asks the coordinator for work.
 - Work is never divided up front.
@@ -56,6 +44,8 @@ The reference implementation is `agenttelemetry` in the `sql-arena-data` repo; r
 - A worker uses every CPU, by running several processes that each ask the coordinator for work.
 - The coordinator does every commit: a worker tells the coordinator its chunk is ready, and the coordinator commits it.
   That way the coordinator also tracks progress.
+
+Also see: `kejser-skill:docker`
 
 ### Where it runs
 
@@ -162,4 +152,5 @@ The reference is `common/speed.py` in `sql-arena-data`, called from agenttelemet
 
 ## Updating this skill
 
-Changes go through a skill agent (see `kejser-code:skill-updates`).
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

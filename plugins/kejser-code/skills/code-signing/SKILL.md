@@ -1,6 +1,6 @@
 ---
 name: code-signing
-description: When and how Thomas's Windows binaries and installers are code-signed: free and open-source releases ship unsigned with SHA-256 checksums, signing happens only for a paid app, and never through SignPath-style programmes that demand an install-time privacy policy or a network opt-out. Also the reference for signing a paid app: certificate options and prices, SmartScreen reputation, signtool, Inno Setup and CI. Use whenever releasing, packaging or publishing a Windows executable or installer, writing a release pipeline, or when code signing, Authenticode, SmartScreen, Smart App Control, Defender warnings or a signing service comes up.
+description: When Thomas's Windows binaries and installers get code-signed (only paid apps; free releases ship unsigned with SHA-256 checksums) and how to sign them. Use when releasing a Windows executable or installer, or when Authenticode, SmartScreen or a signing service comes up.
 ---
 
 # Code signing
@@ -48,6 +48,7 @@ Researched 2026-11-02; check prices and rules again before buying.
   ```
 
   Other timestamp servers: `http://time.certum.pl`, `http://timestamp.acs.microsoft.com`.
+
 - Verify with `signtool verify /pa /v /all app.exe`, or `Get-AuthenticodeSignature app.exe` in PowerShell.
 
 ### Installers (Inno Setup)
@@ -69,4 +70,5 @@ Researched 2026-11-02; check prices and rules again before buying.
 
 ## Updating this skill
 
-Changes go through the `Skills` agent (see `kejser-code:skill-updates`).
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

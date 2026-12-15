@@ -1,12 +1,16 @@
 ---
 name: environment-variables
-description: How Thomas's projects name, store, set and read environment variables, including secrets such as passwords and tokens: <PREFIX>_<NAME> names, values kept in ~/.zshenv on macOS and Linux and in the user environment on Windows (set through the system API), agents setting them only when Thomas asks, optional git-ignored .env files, and code that fails loudly on a missing variable. Use whenever a project needs a credential, secret, token, password, host or other setting from the environment, whenever Thomas asks to set, change or remove an environment variable, or when writing code or scripts that read one.
+description: How Thomas's projects name, store, set and read environment variables and secrets: <PREFIX>_<NAME> names, ~/.zshenv or the Windows user environment, and failing loudly when one is missing. Use whenever a project needs a credential or setting from the environment, or Thomas asks to set or change one.
 ---
 
 # Environment variables
 
 Settings and secrets reach programs through environment variables.
 They never live in the repo.
+
+- There will never be `.env` files in git
+- Agents set or change a variable only when Thomas asks.
+  - Otherwise they name the variable and ask Thomas to set it.
 
 ## Naming
 
@@ -21,14 +25,7 @@ They never live in the repo.
 | macOS, Linux | `export` lines in `~/.zshenv`                   | Every new zsh, including the non-interactive shells agents and scripts run in |
 | Windows      | User environment variables (`HKCU\Environment`) | Every process started after the change                                        |
 
-- A git-ignored `.env` in a project is optional.
-  When both are set, the shell's value wins: load `.env` with Node's `--env-file-if-exists`, which never overrides the environment.
-- Values never go in the repo, a committed `.env`, `config.json`, or a variable that ends up in a client build.
-
 ## Setting them
-
-Agents set or change a variable only when Thomas asks.
-Otherwise they name the variable and ask Thomas to set it.
 
 ### macOS and Linux: `~/.zshenv`
 
@@ -72,7 +69,13 @@ Otherwise they name the variable and ask Thomas to set it.
 
 ## Reading them in code
 
-- Read a variable in one place, at startup, and fail loudly when it is missing, naming the variable.
-  Never fall back to a default for a secret.
+- Read a variable in one place, at startup, and fail loudly when it is missing,
+  naming the variable but never printing its value.
+- Never fall back to a default for a secret.
 - Never log, print or return a secret's value; report only whether it is set.
 - SvelteKit 3 declares variables in `src/env.ts` and reads them from `$app/env/private` (see `kejser-web:sveltekit`).
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

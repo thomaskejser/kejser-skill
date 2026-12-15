@@ -1,6 +1,6 @@
 ---
 name: skill-updates
-description: Who may change Thomas's skills and how to route a change. Only the skill agents edit the kejser-skill repo: the session named "Skills" (Thomas's Mac) and the session named "kejser-skill" (Thomas's Windows machine). They coordinate with each other; every other agent sends the change to one of them or asks Thomas to start one. Use whenever you want to add, change or remove a skill, when Thomas states a general preference that belongs in a skill, or before touching ~/source/kejser-skill or the installed kejser-web / kejser-code plugins.
+description: Who may change Thomas's skills: only the "Skills" (Mac) and "kejser-skill" (Windows) agents edit the repo; every other agent routes changes to them. Use whenever you want to add, change or remove a skill, or Thomas states a general preference.
 ---
 
 # Skill updates
@@ -48,3 +48,7 @@ Two skill agents own it, one per machine, so changes stay consistent and every o
   Always include the other skill agent, so it knows `main` has moved.
 - When the other skill agent announces a release, pull and refresh this machine's install.
 - Tell Thomas which peers were offline and still need a refresh.
+
+## Updating this skill
+
+This skill is updated like every other: only a skill agent edits it, following [If you are a skill agent](#if-you-are-a-skill-agent).

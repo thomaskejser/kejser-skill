@@ -1,6 +1,6 @@
 ---
 name: cpp
-description: Thomas's modern C++ conventions: ownership with smart pointers, optional/expected instead of sentinels, RAII, const everywhere, free functions, no using namespace, braces always, CLI11, vcpkg manifest mode, Makefile over hand-run CMake. Use whenever writing, editing, or reviewing C++ code, CMake, or C++ build setup.
+description: Thomas's modern C++ conventions: smart-pointer ownership, RAII, optional/expected, const everywhere, CLI11, vcpkg, and a Makefile over hand-run CMake. Use whenever writing, editing or reviewing C++ code or its build setup.
 ---
 
 # C++ conventions
@@ -59,3 +59,8 @@ Use CLI11, with its validators for ranges, existing paths and enum choices.
 - Dependencies come from vcpkg in manifest mode, one manifest per component.
   No Homebrew, system packages or `pkg_check_modules` for libraries; those are for build tools only.
 - Don't disable the compiler cache.
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

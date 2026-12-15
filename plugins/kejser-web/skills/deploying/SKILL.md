@@ -1,6 +1,6 @@
 ---
 name: deploying
-description: How to deploy SvelteKit apps to our servers: build, adapter config, environment and release steps. PLACEHOLDER: the server-specific details are not filled in yet. Use whenever deploying, releasing or shipping a SvelteKit app, or configuring build output for our infrastructure.
+description: How to deploy SvelteKit apps to our servers (placeholder; server details not filled in yet). Use whenever deploying or releasing a SvelteKit app.
 ---
 
 # Deploying
@@ -59,5 +59,7 @@ The build bakes nothing into the image except public (`PUBLIC_*`) variables.
 
 ## Updating this skill
 
-Send each deployment decision to the `Skills` agent (see `kejser-code:skill-updates`).
-It replaces the matching TBD bullet with the concrete answer and moves it into [What's settled](#whats-settled), keeping real commands verbatim so they can be copied without editing.
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.
+The skill agent replaces the matching *TBD* bullet with the concrete rule and moves it into the settled sections.
+It keeps real commands verbatim so they can be copied without editing.

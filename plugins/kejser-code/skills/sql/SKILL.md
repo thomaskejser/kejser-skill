@@ -1,81 +1,98 @@
 ---
 name: sql
-description: How Thomas designs SQL surfaces and writes SQL: established statement forms, presence semantics, precise SQLSTATEs, rejecting unsupported syntax, naming of system views and catalog columns (singular views, _log history views, identity columns named after the object, <object>_id keys, created_time and altered_time as TIMESTAMPTZ, UPPERCASE enum values), SQL kept in .sql files. Use when designing SQL syntax, utility statements, system views or catalog tables for a database engine, mapping an API onto SQL, writing SQL-facing error handling, or deciding where SQL text lives in an application.
+description: How Thomas writes SQL: column types, naming of tables, keys and timestamp columns, join syntax, precise SQLSTATEs, and SQL kept in .sql files. Use whenever writing SQL, designing tables or columns, or deciding where SQL text lives in an application.
 ---
 
-# SQL design
+# SQL Language Conventions
 
-## Designing statements
+Rules for writing SQL code and naming database objects.
 
-- Use the established forms: `CREATE`, `ALTER`, `DROP`, `SHOW`, `DESCRIBE`, `USE`.
-  Design the SQL a user expects; don't mirror a client library's or RPC's shape, and don't map one RPC to one statement.
-- Preserve presence semantics.
-  Omitted, empty, zero, `NULL` and `DEFAULT` are different things and stay distinguishable from parser to handler.
-- Never accept syntax a handler later ignores.
-  The grammar rejects out-of-scope clauses with a clear error.
-- One form, one code path.
-  If two spellings mean the same thing, they share an implementation.
-- Confirm semantics in the service implementation, not only in the proto or client, because the two drift apart.
+For database engines specific guidance, see: `kejser-code:database`.
 
-## Errors and results
+## Type usage
 
-- Raise precise SQLSTATEs, not a generic catch-all.
-- Hide internal fields (ids, versions, implementation flags) from result rows.
+- All timestamps are `TIMESTAMPTZ`.
+- Strings are `TEXT` / `STRING`, not `VARCHAR(n)`.
+  - Prefer **''** over **NULL** for default values.
+  - If string length is enforced, use a check constraint not a type
+- 64bit integers for all integer types
+- 64bit floats for all floating-point types (`DOUBLE PRECISION`).
+- Columns holding enum-style values are `TEXT`
+  - The values are UPPERCASE: `ICEBERG_REST`.
+- Primary keys are generally integer types, not strings.
+  - Prefer snowflake ID when possible
+  - In distributed systems where snowflake ID is not possible, use a UUID.
+  - Use surrogate keys over natural keys,
+  - If natural key is already a single-column integer type known to be stable it can be used
+    after prompting the user
+- `DECIMAL` / `NUMERIC` is for money and other fixed-point values
+- `DOUBLE PRECISION` for scentific and statistical values where the precision loss is acceptable.
+- Prefer good defaults with `NOT NULL` columns over nullable columns with `NULL` defaults
 
-## System views and catalogs
+Forbidden:
+
+- `CHAR(n)` or `CHARACTER(n)`.
+- Integers smaller than 64 bits (`INT`, `SMALLINT`, `TINYINT`).
+- Unsigned integers (`UINT`, `BIGINT UNSIGNED`).
+- 32-bit floats (`REAL`, `FLOAT`).
+
+## Naming Conventions
 
 How a database engine names the views and columns it exposes about itself.
 
-### Views
-
-- A view is named with a singular noun for the kind of object it has one row per: `table`, `query`, `session`.
-- A live view's historical counterpart has the suffix `_log`: `query` holds current and in-progress state, `query_log` holds completed history.
-  - A suffix, not a `log_` prefix, so the two sort together.
-  - A `_log` view describes the same object, so it has the same key.
-
-### The identity column
-
-- Named after the object, never a generic `name` or `id`.
-- An object addressed by a user-chosen name: the column is the bare object name, with no `_name` suffix.
-  The name of a `catalog_overlay` is in the column `catalog_overlay`.
-- An object addressed by a generated id keeps `_id`: `query_id`, `session_id`.
-  Here the id is the object itself, not a suffix on a name.
-
-### Keys
-
-- The primary key is `<object>_id`.
-- An object whose id is unique only within its parent is keyed on the parent's key plus its own: `(table_id, column_id)`.
-  The parent's key is still a foreign key to the parent.
+- Table and view names are singular, not plural.
+  - `item`, not `items`
+  - Tables are types, not collections of rows.
+  - Lowercase, words joined by underscores: `customer`, `order_line`, not `Customers` or `orderLines`.
+- Do NOT abbreviate names, unless the abbreviation is widely known and unambiguous.
+  - `customer`, not `cust`
+- Primary key is always called`<object>_id`
+  - Never a bare `id` column.
+  - The database generates them where it can (ideally using a snowflake id).
+  - Where it cannot, as in SQLite, where a `BIGINT` key does not auto-assign, the app generates them.
+  - Don't switch to `INTEGER PRIMARY KEY` to get SQLite's rowid behaviour.
+- Natural keys are declared as a secondary `UNIQUE` index, never as the primary key except for the rule above.
 - A foreign key has exactly the same name and type as the key it points at, so `JOIN … USING (account_id)` works.
-  The name is the reference: `account_id` in any view means `account.account_id`.
-- Several columns pointing at the same object are told apart by a `_<purpose>` suffix on the foreign key's name.
-- A column that looks like a key but isn't one is the exception, and is marked as such where the view is defined.
-
-### Timestamps
-
-- All timestamps are `TIMESTAMPTZ`.
+  - If columns pointing at the same object are told apart by a `_<purpose>` suffix
+    on the foreign key's name.
+- Historical counterparts of tables/view have the suffix `_log`.
 - Every timestamp column ends in `_time` (see `kejser-code:database`).
+  - Never a bare `measured`, `created_at` or `timestamp`
 - `created_time` is when the object was created.
-- `altered_time` is when it was last altered, and `NULL` if it never was.
-  This is a deliberate exception to avoiding `NULL` (see `kejser-code:database`): no default value can mean "never altered".
-- Every view has both by default.
-  Append-only logs, whose rows are never altered, leave them out.
+  - Defaults to current time (`now()`)
+- `updated_time` if the row was updated.
+  - Rows that have never been updated have `updated_time IS NULL`.
+- A table may have a column with the same name as the table. This column holds the row's display name.
+  - `customer.customer` is the name shown for that customer.
+  - Never a bare `name`, `title` or `label`.
 
-### Enum-style values
+## Join Syntax
 
-- Columns holding enum-style values are `TEXT`, and the values are UPPERCASE: `ICEBERG_REST`.
+- `INNER JOIN` is written just `JOIN`.
+- `NATURAL JOIN` is forbidden.
+- `USING` is preferred over `ON` when the join columns have the same name.
+- Never use `RIGHT JOIN`, always state as `LEFT JOIN` with the tables swapped.
 
-### Standard views
+## Errors and results
 
-- `information_schema` views follow the ANSI/ISO standard's own names and lowercase column casing, not these rules.
+- Raise and catch precise SQLSTATEs, not a generic catch-all.
+- Re-Throw errors that are not handled
 
-## Tests
+## Comments are Documentation
 
-Cover each statement's success, every clause and modifier, absence, conflict, and downstream failure, plus rejection cases proving out-of-scope syntax fails.
+The schema of the database is documented in the comments on its tables, views and columns.
 
 ## SQL in applications
 
 - SQL text lives in standalone `.sql` files that the application loads or imports, never in strings inlined in host-language code.
-  To change a query, edit its `.sql` file.
-- DDL goes in `schema/` and queries in `sql/` (see `kejser-code:database`).
-- A table or column name chosen at run time is an identifier type, quoted by one typed builder, never a string escaped where it is used (see `kejser-code:code-style`).
+  - To change a query, edit its `.sql` file.
+  - Placeholder values in `sql` are named `{{placeholder}}`. They are filled by the host language,
+    thin data access layer while preventing SQL injection before replacment.
+- DDL goes in `schema/` - see `kejser-code:database`.
+- Queries in `sql/` (see `kejser-code:database`).
+- ETL goes in `etl/` (see `kejser-code:etl`).
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

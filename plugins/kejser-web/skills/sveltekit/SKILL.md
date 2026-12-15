@@ -1,6 +1,6 @@
 ---
 name: sveltekit
-description: Conventions for writing SvelteKit (Svelte 5) code: component structure, routing, data loading, the rule that every UX control must be a component, and what changed in SvelteKit 3 (#lib instead of $lib, config in vite.config.ts, $app/env). Use whenever creating or editing .svelte files, routes, load functions, or SvelteKit project structure.
+description: Conventions for SvelteKit (Svelte 5) code: component structure, routing, data loading, every UX control as a component, and SvelteKit 3 changes. Use whenever creating or editing .svelte files, routes or load functions.
 ---
 
 # SvelteKit conventions
@@ -151,3 +151,8 @@ A component that renders a `<div>` with an `onclick` is wrong: render a `<button
 
 Unit tests use Vitest; component tests use `vitest-browser-svelte`.
 Small, prop-driven components make this cheap: test the component, not the page.
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

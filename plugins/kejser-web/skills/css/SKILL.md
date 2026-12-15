@@ -1,6 +1,6 @@
 ---
 name: css
-description: CSS conventions: semantic styling only, no Tailwind or any utility-class framework, a fixed set of global stylesheets (tokens, reset, text, table, form, navigation, layout, feedback) in cascade layers, role-named design tokens with light-dark() theming in both a light and a dark theme plus a debug-only theme switch, single-column page content (no side panels unless Thomas asks), fluid responsive layout with rem font sizes, three em width bands and a page that never scrolls sideways. Use whenever writing or editing CSS, styling components or pages, choosing class names, adding tokens, or setting up the styles of a new app.
+description: Thomas's CSS conventions: semantic styling with no utility frameworks, fixed global stylesheets in cascade layers, role-named tokens with light and dark themes, single-column fluid layout. Use whenever writing or editing CSS, choosing class names, or setting up an app's styles.
 ---
 
 # CSS conventions
@@ -181,3 +181,8 @@ Every surface works from 320px wide to widescreen.
 7. Both themes complete; the theme switch renders only in dev.
 8. Focus visible, contrast adequate, motion preference respected.
 9. No comments in the stylesheets.
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

@@ -1,6 +1,6 @@
 ---
 name: web-stack
-description: Thomas's default web stack and project setup: SvelteKit on Node, scaffolding commands, a favicon in every app (an agent-drawn SVG by default), tooling, the dev loop (restart the dev server after every edit and report the localhost URL), DuckDB for analytics data, third-party integrations and secret handling, and browser extensions. Load before scaffolding a new web app or site, before adding or changing a favicon, before editing a web app Thomas is iterating on, choosing a framework or library, adding an integration with an external service, or building a browser extension.
+description: Thomas's default web stack and project setup: SvelteKit on Node, scaffolding, favicons, the dev loop, DuckDB for analytics, integrations and secrets, browser extensions. Use before scaffolding a web app, editing one Thomas is iterating on, choosing a library, or adding an external integration.
 ---
 
 # Web stack
@@ -76,8 +76,8 @@ Thomas iterates on running apps with the agent.
 
 Target Firefox (Manifest V3), built with WXT.
 
-## Recording new preferences
+## Updating this skill
 
-These preferences live in the `kejser-skill` repo.
-When Thomas states a new web preference, send it to the `Skills` agent (see `kejser-code:skill-updates`).
-Don't edit the skill yourself, and don't record the preference in a project's own files.
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.
+Don't record a web preference in a project's own files.

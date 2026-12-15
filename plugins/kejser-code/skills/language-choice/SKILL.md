@@ -1,6 +1,6 @@
 ---
 name: language-choice
-description: Which language Thomas's projects use for each kind of work, and which skill holds its conventions: Rust for executables; TypeScript on Node.js for web apps, static sites, ETL glue, instrumentation and scripts; SQL for all logic over data; C++ only after asking Thomas. Never Python or shell scripts. Use whenever starting a project, tool, script or component, or choosing a language for it.
+description: Which language to use for each kind of work: Rust for executables, TypeScript on Node.js for web and scripts, SQL for logic over data, C++ only after asking, never Python or shell. Use whenever starting a project, tool, script or component.
 ---
 
 # Language choice
@@ -64,6 +64,11 @@ Never:
 - YAML
 - XML
 
+## Database Engines
+
+See: `kejser-code:database` for which database engine to use for each kind of data.
+
 ## Updating this skill
 
-Changes go through the `Skills` agent (see `kejser-code:skill-updates`).
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

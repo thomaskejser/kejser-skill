@@ -1,6 +1,6 @@
 ---
 name: svelte-static
-description: How we build static SvelteKit sites (blogs, docs, content and marketing sites): adapter-static, every page prerendered with no client JavaScript by default, Markdown content collections (the src/content layout, front matter, links, images) rendered at build time by a ready-made markdown.ts and Prose component, build-time code highlighting, SEO metadata and sitemap, and publishing to cPanel. Use whenever creating, scaffolding or extending a static or prerendered Svelte site, adding content collections, posts, pages, tags or pagination, rendering Markdown files to HTML, or setting up SEO for one.
+description: How to build static SvelteKit sites: adapter-static, prerendered pages with no client JavaScript, Markdown content collections, SEO and sitemap, published to cPanel. Use whenever creating or extending a static Svelte site or rendering Markdown content.
 ---
 
 # Static Svelte sites
@@ -258,3 +258,8 @@ export async function load() {
 7. No secrets in `config.json` or `static/`.
 8. The site has its own favicon (see `kejser-web:web-stack`).
 9. `static/.htaccess` from `kejser-web:cpanel`, carrying the server's PHP handler block, and a prerendered `404` page.
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

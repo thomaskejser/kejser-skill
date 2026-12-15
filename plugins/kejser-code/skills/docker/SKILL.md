@@ -1,31 +1,31 @@
 ---
 name: docker
-description: How Thomas's projects organise Docker images: one image per project, named after it, that does every job (generating data, querying, measuring, showing results) with the role chosen at run time by an environment variable; a docker/ folder holding only what building and running the container needs (Dockerfile, its .dockerignore, files the image installs, deploy and run scripts, a README), while the application the image runs lives outside it in its own top-level folders; builds run from the project root. Use whenever creating, changing or reviewing a Dockerfile, a docker/ folder, container images, deploy scripts for containers, or deciding how many images a project needs.
+description: How a project organises Docker images: few images with the role chosen at run time, a docker/ folder holding only what builds and runs the container, builds from the project root, Arm64 preferred. Use whenever creating or changing a Dockerfile, a docker/ folder, or container deploy scripts.
 ---
 
 # Docker
 
 How a project organises its container images.
-The reference is the `demo` project in `~/source/core/demo`.
 
-## One image per project
+- Docker containers live in the repo root under `docker/`
 
-- A project has one image that does everything: generating data, querying, measuring, showing results.
-  Never one image per job.
-- The image is named after the project (e.g. `demo`).
-- An environment variable, `<PREFIX>_ROLE`, chooses the image's behaviour at run time (e.g. `DEMO_ROLE=worker|viewer`; see `kejser-code:environment-variables`).
+## Few images with more functionality
+
+- The same docker container can be used for multiple programs
+- Startup parameters or environment bvariables determine behaviour of the image when it starts
 
 ## `docker/` holds only the container
 
-- Thomas's rule: "the docker/ folder contains only stuff needed for the container and the application it runs is stored outside".
+- the `docker/` folder contains only stuff needed for the container to build
+  - The application it runs is stored outside this folder
 - `docker/` holds:
   - the `Dockerfile` and its `Dockerfile.dockerignore`;
   - files the image installs (e.g. `install-extensions.sql`);
   - the deploy scripts, in `docker/deploy/`;
-  - a run script (e.g. `view.sh`);
+  - a run script
   - a `README.md` on building, running and deploying the image.
-- The application the image runs lives outside `docker/`, in its own top-level folders, each with its own README.
-  In `demo`, the SvelteKit app is `web/` (its README covers pages, roles and environment), and the Python framework (`common/`, the workloads) and the Rust runner (`runner/`) are siblings of it.
+- The application the image runs lives outside `docker/`, in its own top-level folders
+- If more than one docker container is needed for the repo, each receives a subfolder under `docker/`
 
 ## Building
 
@@ -38,6 +38,11 @@ The reference is the `demo` project in `~/source/core/demo`.
 - `docker/Dockerfile.dockerignore` keeps the root build context small.
   Docker reads it because it sits next to the Dockerfile with that name.
 
+## Arm64 over Intel
+
+When building for the cloud, prefer docker images that run on Arm64.
+
 ## Updating this skill
 
-Changes go through a skill agent (see `kejser-code:skill-updates`).
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.

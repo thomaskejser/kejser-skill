@@ -1,6 +1,6 @@
 ---
 name: social-logos
-description: SVG logos for the major social media platforms (Bluesky, Discord, Facebook, GitHub, Instagram, LinkedIn, Mastodon, Medium, Messenger, Patreon, Pinterest, Reddit, Signal, Snapchat, Substack, Telegram, Threads, TikTok, Tumblr, Twitch, Vimeo, WhatsApp, X, YouTube), each as a theme-following currentColor version plus light- and dark-surface versions, with a SocialLogo Svelte component, brand-colour CSS, sources, licences and brand-usage rules. Use whenever a page needs a social media or platform logo or icon: share buttons, profile links, integration pages, footers.
+description: SVG logos for the major social media platforms, in theme-following and light/dark versions, with a SocialLogo Svelte component and brand-usage rules. Use whenever a page needs a social media or platform logo.
 ---
 
 # Social media logos
@@ -77,3 +77,8 @@ Never draw a platform logo by hand or fetch one from a random site; use these.
   Take it from Simple Icons when it has one, otherwise from Font Awesome Free brands with the official brand colour.
 - Run `npm install && npm run generate` in this folder, and commit the generated files.
 - Changes to this skill go through the `Skills` agent (see `kejser-code:skill-updates`).
+
+## Updating this skill
+
+Don't edit this skill yourself.
+Send the change to a running skill agent, as `kejser-code:skill-updates` describes.
