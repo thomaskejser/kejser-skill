@@ -11,6 +11,7 @@ Code and styling conventions live in the sibling skills: `kejser-web:sveltekit` 
 ## Framework
 
 Use SvelteKit on Node.js, with Svelte 5 runes and TypeScript throughout.
+No other server runtime: not Deno, Bun, PHP or Java web frameworks.
 
 ```sh
 npx sv create <dir> --template minimal --types ts

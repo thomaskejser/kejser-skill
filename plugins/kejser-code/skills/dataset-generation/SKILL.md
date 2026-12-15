@@ -26,7 +26,7 @@ The reference implementation is `agenttelemetry` in the `sql-arena-data` repo; r
 - Every DuckDB process stays under 2 GB of memory, so a generator machine runs one DuckDB per core.
   - Each process sets `SET memory_limit = '2GB'` and `SET threads = 1` before generating.
   - The 2 GB budget is the process's peak RSS, not only DuckDB's memory.
-    `memory_limit` bounds only DuckDB's buffer manager; Python, extensions and allocator retention come on top.
+    `memory_limit` bounds only DuckDB's buffer manager; the host process, extensions and allocator retention come on top.
   - Chunks are sized so their peak memory stays below the limit without spilling to disk.
   - A chunk that hits the limit is a bug in the chunk size; make chunks smaller, never raise the limit.
 - Generator machines have at least 2 GB of RAM per core plus headroom for the OS, e.g. EC2 m-family (4 GB per vCPU), not c-family (2 GB per vCPU).
@@ -75,7 +75,7 @@ The reference implementation is `agenttelemetry` in the `sql-arena-data` repo; r
 
 ### Engine
 
-- The generator is SQL: table DDL in `<dataset>/schema/`, generating statements in `<dataset>/sql/*.sql`, run by DuckDB from thin Python (see `kejser-code:etl` and `kejser-code:language-choice`).
+- The generator is SQL: table DDL in `<dataset>/schema/`, generating statements in `<dataset>/sql/*.sql`, run by DuckDB from thin TypeScript (see `kejser-code:etl` and `kejser-code:language-choice`).
 - One entry point: `uv run generate.py <dataset> --sf N`.
 - A web app, such as the coordinator's, is SvelteKit on Node.js with DuckDB through `duckdb-access`.
 

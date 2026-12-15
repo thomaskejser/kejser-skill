@@ -1,12 +1,12 @@
 ---
 name: database
-description: Conventions for new databases used by applications (existing databases keep their conventions and names): engine choice, schema and naming, keys, types, migrations, and how queries live in code. PARTLY PLACEHOLDER: engines, naming, types and NULL rules are settled; the rest is TBD. Use whenever creating or changing a database schema, writing a migration, choosing a database engine, or modelling tables for an application or warehouse.
+description: Conventions for new databases used by applications (existing databases keep their conventions and names): engine choice, schema and naming, keys, types, migrations, how queries live in code, identifiers rendered by one typed SQL builder, and dropping dead database objects (after asking). PARTLY PLACEHOLDER: engines, naming, types and NULL rules are settled; the rest is TBD. Use whenever creating or changing a database schema, building SQL with run-time table or column names, cleaning up database objects after a rename, writing a migration, choosing a database engine, or modelling tables for an application or warehouse.
 ---
 
 # Database conventions
 
 How Thomas's projects choose, model and evolve databases.
-For designing SQL syntax inside a database engine, see `kejser-code:sql-design`.
+For designing SQL syntax inside a database engine, see `kejser-code:sql`.
 
 > **Partly placeholder.**
 > Sections marked *TBD* are not decided yet.
@@ -37,7 +37,7 @@ For designing SQL syntax inside a database engine, see `kejser-code:sql-design`.
   Never `name`, `title` or `label`.
 - A `TIMESTAMP` or `TIMESTAMPTZ` column ends in `_time`: `measured_time`, `submit_time`, `created_time`.
   Never a bare `measured`, `created_at` or `timestamp`.
-- A database engine's own system views and catalog columns follow the naming in `kejser-code:sql-design`.
+- A database engine's own system views and catalog columns follow the naming in `kejser-code:sql`.
 
 ### Keys
 
@@ -70,7 +70,7 @@ Use only these:
 - Avoid `NULL`.
   Columns are `NOT NULL` with a sensible `DEFAULT` unless the absence of a value means something different from every possible default.
 - A date meaning "infinitely into the future" (e.g. `valid_to` on a current row) is `9999-12-31`, never `NULL`.
-- `altered_time` on an object that was never altered is `NULL` (see `kejser-code:sql-design`).
+- `altered_time` on an object that was never altered is `NULL` (see `kejser-code:sql`).
 - Where `NULL` is allowed, it stays distinguishable from empty, zero and the default, in the schema and in the code that reads it.
 
 ### Example
@@ -102,15 +102,14 @@ Thomas: "I want schema files to live in a schema/ directory, the sql/ directory 
 
 - Apps always execute raw SQL read from `.sql` files.
   To change a query, edit its `.sql` file.
-- No ORM, in any language, with no exception for prototypes (see `kejser-code:language-choice`).
-  No query builder, and no SQL assembled from strings in host-language code.
+- No ORM, in any language, with no exception for prototypes or small projects: no Prisma, Drizzle, TypeORM, Sequelize, SQLAlchemy ORM, Django ORM, Diesel, SeaORM, Entity Framework, Hibernate.
+- No query builder that generates SQL from host-language calls (Kysely, Knex, SQLAlchemy Core), and no SQL assembled from strings in host-language code.
 - Logic over data belongs in SQL rather than in host-language loops over fetched rows.
+  That includes moving data between tables and databases.
 - Use stored procedures, where the engine has them, only to cut round trips or to run a complex transaction as one unit inside the database.
 - A file may contain parameters that are filled in at execution time.
   Use named placeholders written `$customer_id` (SQLite and DuckDB both accept that form) and bind values through the driver; never splice values into the SQL text.
 - A parameter is always a value; it cannot supply a table or column name.
-- Where a query must take a table or column name at run time, the name enters the program as an identifier type and one typed builder renders the SQL and quotes it (see "Domain types at the boundary" in `kejser-code:code-style`).
-  Never a plain string quoted inside each query.
 
 ```sql
 -- customer-by-id.sql
@@ -119,6 +118,25 @@ FROM customer
 WHERE customer_id = $customer_id
   AND valid_to = '9999-12-31';
 ```
+
+### Identifiers in SQL
+
+Where a query must take a table or column name at run time, follow "Domain types at the boundary" in `kejser-code:code-style`:
+
+- The name enters the program once as an `Identifier` type, and a literal that must be spliced in as a `Literal` type.
+  Interior code never holds either as a plain string.
+- One SQL builder renders and quotes them, e.g. a tagged template ``sql`SELECT ${columns} FROM ${table}` ``.
+  It accepts only typed fragments and rejects a raw string at runtime.
+- Never quote or escape a plain string inside each query.
+
+### Dead database objects
+
+- After a rename or refactor, find the functions, macros and views the old name left behind in the database.
+  In DuckDB, query `duckdb_functions()` and `duckdb_views()`.
+- Ask Thomas before dropping them, then drop them in the same change.
+  Renaming the macro `wr_cross` to `void_cross` means dropping `wr_cross` from the database as well.
+- This covers code-like objects only, never tables of recorded data.
+  A repo rule such as "merge, never drop" on data tables still stands.
 
 ## TBD: fill in before relying on this skill
 

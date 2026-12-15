@@ -5,7 +5,7 @@ description: Thomas's modern C++ conventions: ownership with smart pointers, opt
 
 # C++ conventions
 
-> **Ask first.** Write new C++ only after Thomas says yes (see `kejser-code:language-choice`).
+> **Ask first.** Write new C++ only after Thomas says yes, even when C++ looks like the obvious fit, such as a DuckDB extension (see `kejser-code:language-choice`).
 > Editing a repo that is already C++ needs no new OK.
 
 Modern C++ in the Jason Turner style, building on `kejser-code:code-style`.

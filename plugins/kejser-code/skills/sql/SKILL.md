@@ -1,5 +1,5 @@
 ---
-name: sql-design
+name: sql
 description: How Thomas designs SQL surfaces and writes SQL: established statement forms, presence semantics, precise SQLSTATEs, rejecting unsupported syntax, naming of system views and catalog columns (singular views, _log history views, identity columns named after the object, <object>_id keys, created_time and altered_time as TIMESTAMPTZ, UPPERCASE enum values), SQL kept in .sql files. Use when designing SQL syntax, utility statements, system views or catalog tables for a database engine, mapping an API onto SQL, writing SQL-facing error handling, or deciding where SQL text lives in an application.
 ---
 
