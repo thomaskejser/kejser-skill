@@ -1,6 +1,6 @@
 ---
 name: dataset-generation
-description: Thomas's default design for synthetic dataset generators: scale factors, DuckDB, deterministic hashed values, memory-bounded chunks, self-measured speed, and coordinator/worker scale-out. Use whenever creating, changing or reviewing a dataset generator, benchmark or test data, or anything that takes a scale factor.
+description: Default design for synthetic dataset generators: scale factors, DuckDB, deterministic hashed values, memory-bounded chunks, self-measured speed, and coordinator/worker scale-out. Use whenever creating, changing or reviewing a dataset generator, benchmark or test data, or anything that takes a scale factor.
 ---
 
 # Dataset generation
@@ -49,7 +49,7 @@ Also see: `kejser-skill:docker`
 
 ### Where it runs
 
-- Ask Thomas before starting a heavy job on a local machine.
+- Ask the user before starting a heavy job on a local machine.
 - Large scale factors are generated on EC2.
 
 ## Default design

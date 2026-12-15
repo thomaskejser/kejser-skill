@@ -1,6 +1,6 @@
 ---
 name: rust
-description: Thomas's Rust conventions (partly placeholder): fully self-contained static binaries and Microsoft's windows crates for Windows APIs. Use whenever writing, reviewing or building Rust code or Cargo configuration.
+description: Rust conventions (partly placeholder): fully self-contained static binaries and Microsoft's windows crates for Windows APIs. Use whenever writing, reviewing or building Rust code or Cargo configuration.
 ---
 
 # Rust conventions
@@ -8,7 +8,7 @@ description: Thomas's Rust conventions (partly placeholder): fully self-containe
 Builds on `kejser-code:code-style`.
 
 > **Placeholder.** Sections marked _TBD_ are not decided yet.
-> Where one applies, don't guess: ask Thomas, then send the answer to the `Skills` agent (see `kejser-code:skill-updates`).
+> Where one applies, don't guess: ask the user, then send the answer to the `Skills` agent (see `kejser-code:skill-updates`).
 
 ## Self-contained binaries
 
@@ -38,7 +38,7 @@ No installer, no runtime to install first, no `.dll`, `.so` or `.dylib` shipped 
 - Build a crate that wraps a C library with that library compiled in, through its `bundled` or `vendored` feature: `rusqlite` and `duckdb` with `bundled`.
 - TLS uses `rustls`, never OpenSSL or the platform's native TLS.
   Turn off a crate's default TLS backend when it isn't rustls.
-- A dependency that can only link a system library needs Thomas's OK before it is added.
+- A dependency that can only link a system library needs the user's OK before it is added.
 
 ### Assets and configuration
 

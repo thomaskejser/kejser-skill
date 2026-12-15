@@ -1,18 +1,18 @@
 ---
 name: skill-updates
-description: Who may change Thomas's skills: only the "Skills" (Mac) and "kejser-skill" (Windows) agents edit the repo; every other agent routes changes to them. Use whenever you want to add, change or remove a skill, or Thomas states a general preference.
+description: Who may change these skills: only the "Skills" (Mac) and "kejser-skill" (Windows) agents edit the repo; every other agent routes changes to them. Use whenever you want to add, change or remove a skill, or the user states a general preference.
 ---
 
 # Skill updates
 
-Thomas's skills live in the `kejser-skill` repo (`~/source/kejser-skill`, github.com/thomaskejser/kejser-skill).
+These skills live in the `kejser-skill` repo (`~/source/kejser-skill`, github.com/thomaskejser/kejser-skill).
 Two skill agents own it, one per machine, so changes stay consistent and every other session hears when to refresh.
 
 ## The rule
 
 - Only the skill agents change the skill repo:
-  - `Skills`, running on Thomas's Mac (`~/source/kejser-skill`);
-  - `kejser-skill`, running on Thomas's Windows machine (`C:\Source\kejser-skill`).
+  - `Skills`, running on the user's Mac (`~/source/kejser-skill`);
+  - `kejser-skill`, running on the user's Windows machine (`C:\Source\kejser-skill`).
 - That covers editing, committing and pushing the repo, and changing the installed plugin copies under `~/.claude/plugins/`.
 - No other agent makes those changes, even small ones.
 
@@ -22,11 +22,11 @@ Two skill agents own it, one per machine, so changes stay consistent and every o
 - If one is listed and not offline, send it the change with `SendMessage`.
   - Prefer the one on your own machine; either will do.
   - Send each change to one skill agent only, not both.
-  - Quote Thomas's own words for the preference.
+  - Quote the user's own words for the preference.
   - Say which skill it belongs in, if you know.
   - Say which repo or task it came up in.
 - If both are missing or offline, don't edit the skills yourself.
-  Ask Thomas to start one, e.g. run `claude` in `~/source/kejser-skill`, then `/rename Skills`.
+  Ask the user to start one, e.g. run `claude` in `~/source/kejser-skill`, then `/rename Skills`.
   Once it's running, send it the change.
 - Either way, apply the preference to your current task right away.
   Don't let the skill update block your work.
@@ -47,7 +47,7 @@ Two skill agents own it, one per machine, so changes stay consistent and every o
 - Run `ListAgents`, then `SendMessage` each live peer: what changed, the new versions, and to run `/reload-plugins`.
   Always include the other skill agent, so it knows `main` has moved.
 - When the other skill agent announces a release, pull and refresh this machine's install.
-- Tell Thomas which peers were offline and still need a refresh.
+- Tell the user which peers were offline and still need a refresh.
 
 ## Updating this skill
 

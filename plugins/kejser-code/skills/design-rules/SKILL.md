@@ -11,7 +11,7 @@ Related Skills: `kejser-code:code-style`, `kejser-code:design-process`
 
 ## 3rd Party Libraries
 
-- Never pull in 3rd party libraries without prompting Thomas first
+- Never pull in 3rd party libraries without prompting the user first
 - Reduce external dependencies when possible
 - Do not suggest pulling in libraries when only consuming a single function, copy over that function instead.
 

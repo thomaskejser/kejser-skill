@@ -11,7 +11,7 @@ Apply these when writing or editing any SvelteKit code: `.svelte` files, `+page.
 
 This is the central rule.
 Pages and layouts contain no raw interactive or presentational markup.
-Every UX control (anything the user sees, reads or interacts with) lives in its own `.svelte` component under `src/lib/components/`.
+Every UX control (anything the end user sees, reads or interacts with) lives in its own `.svelte` component under `src/lib/components/`.
 
 This includes:
 
@@ -140,7 +140,7 @@ Where it differs from SvelteKit 2:
 
 - `#lib/server/db` without `.ts` builds, but `svelte-check` can't resolve it; always write the extension.
 - `$lib` is removed, and the `alias` option is deprecated; don't add `alias: { $lib: ... }` back to keep old imports working.
-- An existing SvelteKit 2 project stays on 2 and keeps its `$lib` imports until Thomas asks to migrate.
+- An existing SvelteKit 2 project stays on 2 and keeps its `$lib` imports until the user asks to migrate.
 
 ## Accessibility
 

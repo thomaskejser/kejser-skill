@@ -40,14 +40,14 @@ Node servers deploy as described in `kejser-web:deploying`.
    ```
 
 4. Add `static/.htaccess` (see [.htaccess](#htaccess)).
-5. Ask Thomas to set the variables, then deploy (see [Every deploy](#every-deploy)).
+5. Ask the user to set the variables, then deploy (see [Every deploy](#every-deploy)).
 
 ## Every deploy
 
 1. Commit every change the build will include, tag the commit, and push the commit and the tag to the remote.
    The live site is never built from uncommitted, untagged or unpushed files.
-   If the working tree holds files that aren't yours, tell Thomas and leave them alone before you commit or build.
-2. Confirm with Thomas: deploying is outward-facing.
+   If the working tree holds files that aren't yours, tell the user and leave them alone before you commit or build.
+2. Confirm with the user: deploying is outward-facing.
 3. Run `npm run deploy`, which builds from that commit and uploads.
    A deploy script that only uploads needs `npm run build` first, so stale `build/` output never goes live.
 4. Open the live URL and check the change is there.
@@ -69,13 +69,13 @@ Node servers deploy as described in `kejser-web:deploying`.
 ### The prefix
 
 - Pass a short prefix naming the site, e.g. `DOGS` for dogs.kejser.org, as the script's first argument.
-- Use a custom prefix whenever the package name is long or generic, or Thomas names one.
+- Use a custom prefix whenever the package name is long or generic, or the user names one.
 - Without an argument, the prefix is the `package.json` name in upper snake case, without any npm scope: `database-doctor` → `DATABASE_DOCTOR`.
 - A missing variable fails the deploy before anything is uploaded, naming the variable.
 
 ### Where the values live
 
-- Thomas keeps them as shell exports in `~/.zshenv`; that is the expected home, above all for the password.
+- The user keeps them as shell exports in `~/.zshenv`; that is the expected home, above all for the password.
 
   ```sh
   export DOGS_FTP_HOST=server42.hosting-provider.com
@@ -87,7 +87,7 @@ Node servers deploy as described in `kejser-web:deploying`.
 - A git-ignored `.env` in the project is optional; `--env-file-if-exists` loads it when present.
 - When a variable is set in both places, the shell's value wins; Node's `--env-file` never overrides the environment.
 - Never write the values into the repo, `config.json`, or a public build-time variable, and never print the password.
-- Agents set them only when Thomas asks; otherwise they ask Thomas to set them (see `kejser-code:environment-variables`).
+- Agents set them only when the user asks; otherwise they ask the user to set them (see `kejser-code:environment-variables`).
 
 ## .htaccess
 

@@ -1,6 +1,6 @@
 ---
 name: collaboration
-description: How agents work alongside Thomas and other agents: git pull and rebase, switching tasks, committing in shared trees, dev servers, honest reporting, credentials and production. Use at session start, after a pause, before any commit, when switching tasks, and when touching credentials or production.
+description: How agents work alongside the user and other agents: git pull and rebase, switching tasks, committing in shared trees, dev servers, honest reporting, credentials and production. Use at session start, after a pause, before any commit, when switching tasks, and when touching credentials or production.
 ---
 
 # Collaboration
@@ -15,7 +15,7 @@ description: How agents work alongside Thomas and other agents: git pull and reb
 
 - With uncommitted changes in the tree:
   - if they are all yours, use `git pull --rebase --autostash`;
-  - if any came from Thomas or another session, never stash them: run `git fetch` instead and say how far behind the branch is.
+  - if any came from the user or another session, never stash them: run `git fetch` instead and say how far behind the branch is.
 - On a conflict, run `git rebase --abort` and report the conflicting files; don't resolve someone else's changes.
 - Report a branch with no upstream, or a pull that fails on authentication; don't work around it.
 
@@ -37,7 +37,7 @@ description: How agents work alongside Thomas and other agents: git pull and reb
 To work on another branch in a checkout that has uncommitted changes, park the work in a WIP commit and switch branches in place.
 
 - Commit the current work on its branch as `WIP: <what it is>`, staging explicit paths as above, then check out the other branch in the same folder.
-- Never create a second git worktree to avoid the switch, unless Thomas asks for one.
+- Never create a second git worktree to avoid the switch, unless the user asks for one.
 - Never `git stash` to switch tasks; stashed work is invisible on the branch and easy to lose.
 - To resume, check the branch out again and continue from the WIP commit: `git reset --soft HEAD~1`, or amend it into the real commit.
   Never push or merge a `WIP:` commit as finished work.

@@ -1,11 +1,11 @@
 ---
 name: cpp
-description: Thomas's modern C++ conventions: smart-pointer ownership, RAII, optional/expected, const everywhere, CLI11, vcpkg, and a Makefile over hand-run CMake. Use whenever writing, editing or reviewing C++ code or its build setup.
+description: Modern C++ conventions: smart-pointer ownership, RAII, optional/expected, const everywhere, CLI11, vcpkg, and a Makefile over hand-run CMake. Use whenever writing, editing or reviewing C++ code or its build setup.
 ---
 
 # C++ conventions
 
-> **Ask first.** Write new C++ only after Thomas says yes, even when C++ looks like the obvious fit, such as a DuckDB extension (see `kejser-code:language-choice`).
+> **Ask first.** Write new C++ only after the user says yes, even when C++ looks like the obvious fit, such as a DuckDB extension (see `kejser-code:language-choice`).
 > Editing a repo that is already C++ needs no new OK.
 
 Modern C++ in the Jason Turner style, building on `kejser-code:code-style`.

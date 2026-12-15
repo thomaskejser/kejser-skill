@@ -1,6 +1,6 @@
 ---
 name: environment-variables
-description: How Thomas's projects name, store, set and read environment variables and secrets: <PREFIX>_<NAME> names, ~/.zshenv or the Windows user environment, and failing loudly when one is missing. Use whenever a project needs a credential or setting from the environment, or Thomas asks to set or change one.
+description: How projects name, store, set and read environment variables and secrets: <PREFIX>_<NAME> names, ~/.zshenv or the Windows user environment, and failing loudly when one is missing. Use whenever a project needs a credential or setting from the environment, or the user asks to set or change one.
 ---
 
 # Environment variables
@@ -9,8 +9,8 @@ Settings and secrets reach programs through environment variables.
 They never live in the repo.
 
 - There will never be `.env` files in git
-- Agents set or change a variable only when Thomas asks.
-  - Otherwise they name the variable and ask Thomas to set it.
+- Agents set or change a variable only when the user asks.
+  - Otherwise they name the variable and ask the user to set it.
 
 ## Naming
 
@@ -65,7 +65,7 @@ They never live in the repo.
 ### After setting
 
 - Programs already running keep their old environment: dev servers, terminals, other agents' shells.
-- Tell Thomas which ones must restart to see the change.
+- Tell the user which ones must restart to see the change.
 
 ## Reading them in code
 

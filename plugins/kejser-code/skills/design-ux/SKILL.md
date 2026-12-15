@@ -1,17 +1,17 @@
 ---
 name: design-ux
-description: Thomas's UX principles for any user interface: each fact shown once, visuals carry meaning, clean alignment, scarce space, one central palette, light and dark themes, responsive layout. Use whenever designing or changing screens, views, charts, dashboards, icons or colours, and when Thomas gives UI feedback.
+description: UX principles for any user interface: each fact shown once, visuals carry meaning, clean alignment, scarce space, one central palette, light and dark themes, responsive layout. Use whenever designing or changing screens, views, charts, dashboards, icons or colours, and when the user gives UI feedback.
 ---
 
 # UX design
 
 Applies to any user interface, whatever the toolkit.
 Web styling rules live in `kejser-web:css` and `kejser-web:sveltekit`; this skill doesn't repeat them.
-The "In practice" examples come from Thomas's corrections to a desktop map view: galaxy regions coloured by a metric, with a table beside the map.
+The "In practice" examples come from the user's corrections to a desktop map view: galaxy regions coloured by a metric, with a table beside the map.
 
-## How Thomas iterates
+## How the user iterates
 
-- Thomas looks at the running UI and corrects one detail per message.
+- The user looks at the running UI and corrects one detail per message.
 - Show the running result after each change, and expect the next correction to be small.
 - Before showing a design, check it against every principle below.
 
@@ -86,7 +86,7 @@ The "In practice" examples come from Thomas's corrections to a desktop map view:
 - Mark a state with the smallest change that reads clearly.
 - In practice:
   - Sector grids are semi-transparent so the galaxy shows through.
-  - Selection changes the text colour only, with no dark highlight band behind it (Thomas rejected one).
+  - Selection changes the text colour only, with no dark highlight band behind it (the user rejected one).
 
 ### 10. One palette, defined in one place
 
@@ -109,7 +109,7 @@ The "In practice" examples come from Thomas's corrections to a desktop map view:
 ### 12. Responsive, with relative sizes
 
 - Every design scales from a phone (320px wide) to a widescreen monitor.
-- Font sizes are relative to the user's base size, never fixed pixels, so the user's own text-size setting scales the whole UI.
+- Font sizes are relative to the end user's base size, never fixed pixels, so the end user's own text-size setting scales the whole UI.
   Spacing around text follows the same base.
 - Layout changes at a small, fixed set of width bands, and each band has a stated rule:
 
@@ -120,7 +120,7 @@ The "In practice" examples come from Thomas's corrections to a desktop map view:
   | Wide   | 64em and above | Content grows to the page width token and no further; extra width becomes margin.         |
 
 - Between bands, sizes change fluidly; nothing jumps except at a band edge.
-- The widths are in `em`, so the bands move with the user's text size.
+- The widths are in `em`, so the bands move with the end user's text size.
 - On the web, `kejser-web:css` gives the exact CSS for this.
 
 ### 13. Annotate reports as little as possible

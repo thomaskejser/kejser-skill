@@ -1,14 +1,14 @@
 ---
 name: etl
-description: How Thomas's projects fetch, stage and load external data: TypeScript scripts that download files and run .sql files in DuckDB, all transformation in SQL, a staging schema, and partitioned loads. Use whenever fetching, importing or loading datasets or writing a load or transform step.
+description: How projects fetch, stage and load external data: TypeScript scripts that download files and run .sql files in DuckDB, all transformation in SQL, a staging schema, and partitioned loads. Use whenever fetching, importing or loading datasets or writing a load or transform step.
 ---
 
 # ETL
 
-How Thomas's projects fetch external data, stage it and load it into a database.
+How projects fetch external data, stage it and load it into a database.
 
 > **Placeholder.** Sections marked _TBD_ are not decided yet.
-> Where one applies, do not guess: ask Thomas, then send the answer to the `Skills` agent (see `kejser-code:skill-updates`).
+> Where one applies, do not guess: ask the user, then send the answer to the `Skills` agent (see `kejser-code:skill-updates`).
 
 ## Database ETL Schema
 

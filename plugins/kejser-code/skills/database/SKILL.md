@@ -58,7 +58,7 @@ Never:
 
 - After a rename or refactor, find the functions, macros and views the old name left behind in the database.
   - In DuckDB, query `duckdb_functions()` and `duckdb_views()`.
-- Ask Thomas before dropping them, then drop them in the same change.
+- Ask the user before dropping them, then drop them in the same change.
 - This covers code-like objects only, never tables of recorded data.
   - A repo rule such as "merge, never drop" on data tables still stands.
 

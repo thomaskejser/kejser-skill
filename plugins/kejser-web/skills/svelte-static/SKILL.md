@@ -111,7 +111,7 @@ static/
 - Each folder in `src/content/` is a collection, and each collection maps to one route: `posts/<slug>.md` is `/posts/<slug>`.
 - Single pages (about, sources, privacy) are the collection `pages/`, mapped to `/<slug>`.
 - The file name is the slug: lowercase kebab-case, or the build fails.
-- There are no drafts and no `drafts/` folder; Thomas decides which articles exist, and every file in a collection is published.
+- There are no drafts and no `drafts/` folder; the user decides which articles exist, and every file in a collection is published.
 - Content files follow the one-sentence-per-line and heading rules of `kejser-code:markdown`.
   Articles are prose; the bullets-over-prose rule is for repo docs.
 

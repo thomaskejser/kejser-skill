@@ -1,6 +1,6 @@
 ---
 name: css
-description: Thomas's CSS conventions: semantic styling with no utility frameworks, fixed global stylesheets in cascade layers, role-named tokens with light and dark themes, single-column fluid layout. Use whenever writing or editing CSS, choosing class names, or setting up an app's styles.
+description: CSS conventions: semantic styling with no utility frameworks, fixed global stylesheets in cascade layers, role-named tokens with light and dark themes, single-column fluid layout. Use whenever writing or editing CSS, choosing class names, or setting up an app's styles.
 ---
 
 # CSS conventions
@@ -115,7 +115,7 @@ Pick selectors in this order of preference:
 ## Layout and spacing
 
 - A page's content is one column: its sections stack top to bottom (for example a group list, then search, then results).
-  Never split the content area into main content plus a side panel or `aside` column unless Thomas asks for it.
+  Never split the content area into main content plus a side panel or `aside` column unless the user asks for it.
   The app's navigation bar beside the content is fine.
 - Containers space their children with `> * + * { margin-block-start: var(--flow, var(--space-md)); }`.
   Children never set their own outer margins.
@@ -132,7 +132,7 @@ Every surface works from 320px wide to widescreen.
 - Go fluid first and add breakpoints last: `clamp()`, `min()` and percentages before any media query.
 - Font sizes are in `rem`, never `px`.
   Headings scale fluidly with `clamp(<min rem>, <rem> + <vw>, <max rem>)`, always with a `rem` term so browser zoom still works.
-- Never set a pixel font size on `html` or `:root`; the user's browser setting is the base.
+- Never set a pixel font size on `html` or `:root`; the end user's browser setting is the base.
 - Space, radii, `--page-width` and `--tap-target` are in `rem` too.
   Only hairlines (borders, outlines) are in `px`.
 - Breakpoints are exactly the three width bands from `kejser-code:design-ux`, written in `em`:
@@ -144,7 +144,7 @@ Every surface works from 320px wide to widescreen.
   | `@media (width >= 64em)` | Wide   | Content stops at `--page-width`; extra width becomes margin.   |
 
   Write mobile first: base rules are the narrow band and the queries only add.
-  Use the range syntax shown, and don't add a fourth band without asking Thomas.
+  Use the range syntax shown, and don't add a fourth band without asking the user.
 - The page never scrolls horizontally.
   Wide content (tables, code, diagrams) scrolls inside its own container.
 - Write grid tracks as `minmax(0, 1fr)`, never a bare `1fr`.

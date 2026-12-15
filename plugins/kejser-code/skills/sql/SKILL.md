@@ -1,6 +1,6 @@
 ---
 name: sql
-description: How Thomas writes SQL: column types, naming of tables, keys and timestamp columns, join syntax, precise SQLSTATEs, and SQL kept in .sql files. Use whenever writing SQL, designing tables or columns, or deciding where SQL text lives in an application.
+description: How to write SQL: column types, naming of tables, keys and timestamp columns, join syntax, precise SQLSTATEs, and SQL kept in .sql files. Use whenever writing SQL, designing tables or columns, or deciding where SQL text lives in an application.
 ---
 
 # SQL Language Conventions

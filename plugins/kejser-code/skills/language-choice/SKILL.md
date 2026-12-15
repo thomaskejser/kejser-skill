@@ -34,9 +34,9 @@ Use for all logic over data: queries, transformations, business rules, and movin
 
 Skills: `kejser-code:database`, `kejser-code:sql`, `kejser-code:etl`.
 
-## C++, only with Thomas's OK
+## C++, only with the user's OK
 
-Use only for code inside a C++ system, such as a DuckDB extension, and only after Thomas says yes.
+Use only for code inside a C++ system, such as a DuckDB extension, and only after the user says yes.
 
 Skill: `kejser-code:cpp`.
 

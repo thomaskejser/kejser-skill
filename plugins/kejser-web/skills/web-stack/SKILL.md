@@ -1,6 +1,6 @@
 ---
 name: web-stack
-description: Thomas's default web stack and project setup: SvelteKit on Node, scaffolding, favicons, the dev loop, DuckDB for analytics, integrations and secrets, browser extensions. Use before scaffolding a web app, editing one Thomas is iterating on, choosing a library, or adding an external integration.
+description: Default web stack and project setup: SvelteKit on Node, scaffolding, favicons, the dev loop, DuckDB for analytics, integrations and secrets, browser extensions. Use before scaffolding a web app, editing one the user is iterating on, choosing a library, or adding an external integration.
 ---
 
 # Web stack
@@ -31,7 +31,7 @@ An existing project on another framework stays on it; follow its conventions rat
 - Every web app and site has its own favicon.
   Never ship the scaffold's Svelte logo, and never ship without one.
 - By default the agent draws it as an SVG, by hand, without asking first.
-  Use a supplied logo or image instead when Thomas provides one.
+  Use a supplied logo or image instead when the user provides one.
 - Keep it simple enough to read at 16px: a letter, a monogram or one or two shapes, on a square `viewBox` such as `0 0 32 32`.
 - Use the colour values of the app's accent tokens (see `kejser-web:css`), with enough contrast on both light and dark browser tabs.
   A favicon can't read CSS custom properties, so copy the values in.
@@ -46,10 +46,10 @@ An existing project on another framework stays on it; follow its conventions rat
 
 ## Dev loop
 
-Thomas iterates on running apps with the agent.
+The user iterates on running apps with the agent.
 
 - Start the dev server, and restart it after every edit.
-- Then tell Thomas the localhost URL that shows the change, such as `http://localhost:5310/`.
+- Then tell the user the localhost URL that shows the change, such as `http://localhost:5310/`.
 - Before reporting the URL, check that it responds.
 - Run the server in the background so the session stays free.
 - Use a dedicated port per project with `--strictPort`, never a shared default like `5173`.
@@ -68,9 +68,9 @@ Thomas iterates on running apps with the agent.
 
 - Never store passwords for external services.
   Connect them via OAuth (or another delegated login that yields a token), and keep only the token, encrypted at rest.
-- When a service has no OAuth (such as FTP), the secret comes from an environment variable whose name the user chooses in the UI.
+- When a service has no OAuth (such as FTP), the secret comes from an environment variable whose name the end user chooses in the UI.
   Store only the variable name, show only whether it is set, and refuse names of the app's own secrets.
-- Provide an integrations page where the user adds, reconnects and disconnects services, and sees which are authenticated and when their tokens expire.
+- Provide an integrations page where the end user adds, reconnects and disconnects services, and sees which are authenticated and when their tokens expire.
 
 ## Browser extensions
 

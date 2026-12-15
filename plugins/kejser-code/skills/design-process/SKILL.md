@@ -1,6 +1,6 @@
 ---
 name: design-process
-description: The order in which Thomas's systems and features are designed and built: design document, agreed data structures, type scaffolding, implementation, then review, with parked work in TODO.md. Use when designing or starting a new system or major feature, writing a design document, finishing a feature, or parking work.
+description: The order in which systems and features are designed and built: design document, agreed data structures, type scaffolding, implementation, then review, with parked work in TODO.md. Use when designing or starting a new system or major feature, writing a design document, finishing a feature, or parking work.
 ---
 
 # Design process
@@ -12,14 +12,14 @@ How the code itself is written is in `kejser-code:code-style`.
 
 1. Write the [design document](#design-documents).
 2. Write down the [data structures](#data-structures-first) in it.
-   **Gate:** Thomas agrees them before any functionality.
+   **Gate:** The user agrees them before any functionality.
 3. Scaffold the data structures in code as types only.
 4. Implement the functions.
 5. [Review](#review-after-a-feature) every changed file against the skills, and report what the review changed.
 6. Park what is left in [`TODO.md`](#parked-work-todomd).
 7. Iteration on each sub system in turn, keeping context focused on the expected behaviour and
    benchmarking and system testing the sub system.
-   Switch between subsystem designs only after consulting with Thomas.
+   Switch between subsystem designs only after consulting with the user.
 
 ## Design documents
 
@@ -46,38 +46,38 @@ How the code itself is written is in `kejser-code:code-style`.
 
 Data structure before functionality.
 
-- Every new system or major feature starts with its data structures, written down in the design document and agreed with Thomas before any functionality.
+- Every new system or major feature starts with its data structures, written down in the design document and agreed with the user before any functionality.
   - For each: its fields and their types, size and bit layout where it matters, who owns it, which locks or atomics guard it, and which memory budget it is charged to.
 - Designs using a database will also include the schema of the database at this stage, with the same level of detail. (See `kejser-code:database` and `kejser-code:sql`)
 - Scaffold them in code as types only: structs, enums, constants and compile-time size assertions.
   No functions, no tests and no wiring between components yet.
-- Write functions only once Thomas agrees the data structures are clear.
+- Write functions only once the user agrees the data structures are clear.
 - The design documents and the scaffolded types say the same thing; when one changes, update the other in the same change.
 
 ## Implementing functions
 
 Functions are implemented after the data structures are agreed and scaffolded.
 
-- Implement and test one data structure at a time, summarising the work for Thomas to review
-- Discuss performance measurements of full subsystem with Thomas and then build a performance suite
+- Implement and test one data structure at a time, summarising the work for the user to review
+- Discuss performance measurements of full subsystem with the user and then build a performance suite
 
 ## Review after a feature
 
-After finishing a new feature or reworking one, go back over every file the work changed and bring it in line with Thomas's coding rules.
+After finishing a new feature or reworking one, go back over every file the work changed and bring it in line with the coding rules.
 
 - Check the changed code against each skill that applies: `kejser-code:code-style`, the language skill, and any others such as `kejser-web:css` or `kejser-code:design-ux`.
 - Do this on your own initiative, before reporting the work as done.
-- If the review can't happen now, for example because the cleanup would be large or touches code others depend on, prompt Thomas to schedule it.
+- If the review can't happen now, for example because the cleanup would be large or touches code others depend on, prompt the user to schedule it.
   Don't leave it unmentioned.
 - Report what the review changed.
-- Update the design doc after consulting with Thomas
+- Update the design doc after consulting with the user
 
 ## Parked work: TODO.md
 
 Every project has a `TODO.md` at its root and optionally in each sub system folder.
-This lists work Thomas has parked for later.
+This lists work the user has parked for later.
 
-- Add an item when Thomas parks something, or when work is deliberately left out of the current change.
+- Add an item when the user parks something, or when work is deliberately left out of the current change.
 - One bullet per item, saying what is left to do and, if it isn't obvious, why it waits.
 - Delete an item when it is done; never tick it off or mark it done.
 - It holds only parked work, never ideas nobody asked for or a log of what was done.

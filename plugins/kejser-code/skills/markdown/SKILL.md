@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: How Thomas wants everything written: main point first, plain words, active voice, concrete facts, no AI writing tropes, and for Markdown files one sentence per line, padded tables and relative links. Use whenever writing prose a person or agent will read, and whenever creating or editing any .md file.
+description: How to write everything: main point first, plain words, active voice, concrete facts, no AI writing tropes, and for Markdown files one sentence per line, padded tables and relative links. Use whenever writing prose a person or agent will read, and whenever creating or editing any .md file.
 ---
 
 # Writing and Markdown files

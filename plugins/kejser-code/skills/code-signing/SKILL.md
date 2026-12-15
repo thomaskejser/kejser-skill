@@ -1,6 +1,6 @@
 ---
 name: code-signing
-description: When Thomas's Windows binaries and installers get code-signed (only paid apps; free releases ship unsigned with SHA-256 checksums) and how to sign them. Use when releasing a Windows executable or installer, or when Authenticode, SmartScreen or a signing service comes up.
+description: When Windows binaries and installers get code-signed (only paid apps; free releases ship unsigned with SHA-256 checksums) and how to sign them. Use when releasing a Windows executable or installer, or when Authenticode, SmartScreen or a signing service comes up.
 ---
 
 # Code signing
@@ -8,7 +8,7 @@ description: When Thomas's Windows binaries and installers get code-signed (only
 ## The rule
 
 - Free and open-source releases ship unsigned, with a `SHA256SUMS` file published next to the downloads.
-- Thomas signs only when creating a paid app.
+- Sign only when creating a paid app.
   Don't buy a certificate, set up a signing service or add signing to CI for anything else.
 - No SignPath-style programmes: never add an install-time privacy policy page, a network opt-out or any other requirement to qualify for a free signing service.
 - Unsigned Windows binaries get SmartScreen and Smart App Control warnings; that is accepted for free releases, not a reason to sign.

@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: Thomas's language-agnostic code conventions: minimal comments, guard clauses, fail loudly, DRY, remove dead code, minimal changes, and testing before claiming a result. Use whenever writing, editing or reviewing code in any language.
+description: Language-agnostic code conventions: minimal comments, guard clauses, fail loudly, DRY, remove dead code, minimal changes, and testing before claiming a result. Use whenever writing, editing or reviewing code in any language.
 ---
 
 # Code style
