@@ -135,7 +135,7 @@ Every surface works from 320px wide to widescreen.
 - Never set a pixel font size on `html` or `:root`; the user's browser setting is the base.
 - Space, radii, `--page-width` and `--tap-target` are in `rem` too.
   Only hairlines (borders, outlines) are in `px`.
-- Breakpoints are exactly the three width bands from `kejser-code:ux-design`, written in `em`:
+- Breakpoints are exactly the three width bands from `kejser-code:design-ux`, written in `em`:
 
   | Query                    | Band   | Changes                                                        |
   | ------------------------ | ------ | -------------------------------------------------------------- |
@@ -153,7 +153,7 @@ Every surface works from 320px wide to widescreen.
   It is the wrap mode that lowers min-content, so it fixes overflow all the way up the tree.
   Prose stays on `break-word`.
 - The column sets the width of prose.
-  Never cap `p`, `li`, `dd`, `blockquote` or other single elements with their own `max-inline-size`; every block in a column shares its left and right edges (see `kejser-code:ux-design`).
+  Never cap `p`, `li`, `dd`, `blockquote` or other single elements with their own `max-inline-size`; every block in a column shares its left and right edges (see `kejser-code:design-ux`).
 - `--tap-target` sets the minimum height of buttons, nav links and summaries.
 - Check it: at 320px, `document.documentElement.scrollWidth` must not exceed `innerWidth`, in both themes.
 

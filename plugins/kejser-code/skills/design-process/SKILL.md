@@ -51,7 +51,7 @@ Data structure before functionality.
 
 After finishing a new feature or reworking one, go back over every file the work changed and bring it in line with Thomas's coding rules.
 
-- Check the changed code against each skill that applies: `kejser-code:code-style`, the language skill, and any others such as `kejser-web:css` or `kejser-code:ux-design`.
+- Check the changed code against each skill that applies: `kejser-code:code-style`, the language skill, and any others such as `kejser-web:css` or `kejser-code:design-ux`.
 - Do this on your own initiative, before reporting the work as done.
 - If the review can't happen now, for example because the cleanup would be large or touches code others depend on, prompt Thomas to schedule it.
   Don't leave it unmentioned.
