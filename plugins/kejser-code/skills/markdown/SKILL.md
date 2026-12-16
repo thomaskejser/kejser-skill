@@ -98,6 +98,8 @@ Don't ban a word mechanically: if it names a real thing, keep it.
 
 - State intent in bullets: what the thing is for, what to do, what not to do.
 - Each bullet carries one point.
+- No blank lines between the items of a list.
+- A continuation line of a list item is indented to align with the item's text.
 - In a bullet, the claim comes first; the reason follows only when it isn't obvious.
 - Prose is for short context: one to three sentences under a heading, not paragraphs.
 - Prefer a table when bullets would repeat the same attributes for several items.
