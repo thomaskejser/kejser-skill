@@ -147,6 +147,13 @@ Don't ban a word mechanically: if it names a real thing, keep it.
   Don't skip levels.
 - In a file with YAML front matter, the `#` title comes right after it.
 
+## Formatting and linting with rumdl
+
+- rumdl, a Markdown linter and formatter, enforces most of the Markdown file rules: one sentence per line, no hard wrap, padded tables with right-aligned numbers, dash bullets, ATX headings, one `#` heading, no skipped levels and valid section links.
+- When the user edits Markdown without rumdl set up, tell them to install it and point them to the setup in [RUMDL.md](RUMDL.md): the VS Code extension, the `rumdl.toml` config and the Prettier settings.
+- Run `rumdl fmt` on `.md` files you change when rumdl is installed.
+- rumdl has no custom rules, so check these by hand: the em dash ban, AI tropes, sentence-case headings, uppercase file names and bare file names in prose.
+
 ## Updating this skill
 
 Don't edit this skill yourself.
