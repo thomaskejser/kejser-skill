@@ -82,6 +82,21 @@ How a database engine names the views and columns it exposes about itself.
 
 The schema of the database is documented in the comments on its tables, views and columns.
 
+### SQLite
+
+SQLite has no `COMMENT ON`, so the DDL carries the documentation instead.
+
+- Document every column with a `/* */` comment after its definition, after the comma.
+- SQLite keeps comments inside the parentheses in `sqlite_schema.sql`, so they can be read from the database too.
+- `CREATE TABLE IF NOT EXISTS` doesn't add comments to a table that already exists.
+
+```sql
+CREATE TABLE IF NOT EXISTS human_group (
+	human_group_id BIGINT NOT NULL PRIMARY KEY, /* Surrogate key. */
+	human_group    TEXT   NOT NULL UNIQUE       /* Name of the group, as shown to the user. */
+);
+```
+
 ## SQL in applications
 
 - SQL text lives in standalone `.sql` files that the application loads or imports, never in strings inlined in host-language code.
