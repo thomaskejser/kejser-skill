@@ -72,7 +72,7 @@ After finishing a new feature or reworking one, go back over every file the work
 - Report what the review changed.
 - Update the design doc after consulting with the user
 
-## Parked work: TODO.md
+## Parked work: `TODO.md`
 
 Every project has a `TODO.md` at its root and optionally in each sub system folder.
 This lists work the user has parked for later.
@@ -81,6 +81,17 @@ This lists work the user has parked for later.
 - One bullet per item, saying what is left to do and, if it isn't obvious, why it waits.
 - Delete an item when it is done; never tick it off or mark it done.
 - It holds only parked work, never ideas nobody asked for or a log of what was done.
+
+## Terminology: `TERMINOLOGY.md`
+
+- The `TERMINOLOGY.md` is located in the repo root
+- Contains definitions of new words, abbreviations and concepts introduced by the repo
+- Clarifies, in plain English, what each concept means
+- Links to relevant design documents for each concept
+- Each concept or word is a `##` sub-heading
+- The document also maintains a table of contents under the top level header.
+  - Use a regular markdown table for the table of contents
+- Agents should read this document before working with the repo
 
 ## Updating this skill
 

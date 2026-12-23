@@ -22,6 +22,7 @@ Allowed:
 - A deliberate choice that looks like a mistake, so nobody "fixes" it.
   Prefix it with `HACK:`.
 - The human-readable message of an assertion that throws.
+- If you comment or document an interface, describe what the interface is FOR, not how it internally works.
 
 Never:
 
@@ -84,7 +85,7 @@ Remove unused code aggressively.
   Never claim something works without having run it.
 - Write **negative tests**: prove that things don't work and error correctly
 - Cover every branch: success, each option, absence, conflict, downstream failure.
-- Beware tests that pass by not running: "no tests ran" often exits 0
+- Beware tests that pass by not running: "no tests ran" often exits 0.
   Check that what you think ran actually ran.
 - Measure instead of assuming; read the value back.
 - Don't disable build or compilation caches to "be safe".

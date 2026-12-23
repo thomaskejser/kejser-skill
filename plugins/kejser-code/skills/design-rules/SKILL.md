@@ -23,12 +23,12 @@ Related Skills: `kejser-code:code-style`, `kejser-code:design-process`
 
 ## Async Programming
 
-- Prefer async programming unless the problem is embarassingly parallel and cleanly splittable
-  between cores
-- Do not create long, async, chained calls. Put work into queues instead.
+- Prefer async programming unless the problem is embarrassingly parallel and cleanly splittable between cores
+- Do not create long, async, chained calls.
+  Put work into queues instead.
 - When transitioning between states, each state is entered via a queue.
   - The state pops the queue
-  - The state is allowed to piggyback on the thread enqueing to take work
+  - The state is allowed to piggyback on the thread enqueuing to take work
 
 ## No background cleanup tasks
 
@@ -55,11 +55,9 @@ Related Skills: `kejser-code:code-style`, `kejser-code:design-process`
 ## Instrument
 
 - Always instrument code to measure runtimes
-- Instrumentatation should use atomic counters
-- If single atomics used for instrumentation show up in call traces - partition the counters
-  (while avoiding shared caches lines)
-- Use the OS clock if measurement is infrequently and a steady, low cost clock, if measurements are
-  frequent
+- Instrumentation should use atomic counters
+- If single atomics used for instrumentation show up in call traces - partition the counters (while avoiding shared cache lines)
+- Use the OS clock if measurements are infrequent and a steady, low cost clock, if measurements are frequent
   - Profiling determines which ones to use
 
 ## Caching is a last resort
@@ -69,8 +67,7 @@ Related Skills: `kejser-code:code-style`, `kejser-code:design-process`
 ## Batch Operations and replies
 
 - Minimise round trips by batching operations in one trip
-- Have response values from services provide meaningful information that can save the caller
-  future round trip.
+- Have response values from services provide meaningful information that can save the caller future round trip.
 
 ## GPRC as the protocol
 
@@ -78,18 +75,24 @@ Related Skills: `kejser-code:code-style`, `kejser-code:design-process`
 
 ## Poll and Wait
 
-- Design high speed libraries so consumers can submit work and then either `poll()` or `wait()`
-  for that work to be completed.
+- Design high speed libraries so consumers can submit work and then either `poll()` or `wait()` for that work to be completed.
 - When calling `wait()`, the caller supplies a callback.
 - `poll()` returns immediately with either data or an indication that data is not yet ready.
 
 ## I/O
 
 - Use `O_DIRECT` on Linux and `FILE_FLAG_NO_BUFFERING` on Windows
-- If benchmarking programs that benefit from file system cache,
-  clear this cache before starting each benchmark
+- If benchmarking programs that benefit from file system cache, clear this cache before starting each benchmark
 - Benchmark I/O subsystems with `fio`
 - Avoid designs that create thousands of files in a single directory, build a hierarchy instead
+
+## Avoid raw types in interfaces
+
+- Interface functions and methods should generally have arguments typed as structs or typedefs
+- The name of the type serves as a check for the compiler and documentation to the user
+- Only use raw types when it is obvious what the type means
+  - Example: strings for names
+  - Integers for counting things
 
 ## Updating this skill
 
