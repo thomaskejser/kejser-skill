@@ -1,6 +1,6 @@
 ---
 name: web-stack
-description: Default web stack and project setup: SvelteKit on Node, scaffolding, favicons, the dev loop, DuckDB for analytics, integrations and secrets, browser extensions. Use before scaffolding a web app, editing one the user is iterating on, choosing a library, or adding an external integration.
+description: Default web stack and project setup: SvelteKit on Node, scaffolding, favicons, the dev loop, npm audit before every push, DuckDB for analytics, integrations and secrets, browser extensions. Use before scaffolding a web app, editing one the user is iterating on, choosing a library, adding an external integration, or pushing code in any Node.js project.
 ---
 
 # Web stack
@@ -43,6 +43,16 @@ An existing project on another framework stays on it; follow its conventions rat
 - Use Prettier, ESLint and `svelte-check`.
   All three must pass.
 - Use Vitest for unit and component tests (browser mode via Playwright, `vitest-browser-svelte`).
+
+## Before pushing
+
+In every Node.js project, not only web apps:
+
+- Run `npm audit` before pushing new code, and fix what it reports before the push.
+- `npm audit fix` doesn't raise pinned versions.
+  Raise those by hand in `package.json`.
+- After any dependency change, rerun the tests and the checks above, and fix what breaks.
+- Commit the updated lockfile with the fix.
 
 ## Dev loop
 
