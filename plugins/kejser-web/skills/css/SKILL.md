@@ -37,6 +37,9 @@ Pick selectors in this order of preference:
 - Class names a third-party tool emits (e.g. highlight.js `hljs-*`) are an external contract; style them in their own sheet.
 - `a` is not a link; `a:any-link` is.
   Hover, cursor and affordance rules target `a:any-link`; "where you are" rules target `[aria-current]`.
+- Only links in running text are underlined (see `kejser-code:design-ux`):
+  - Links in a heading take the heading's colour, with no underline: `:is(h1, h2, h3, h4, h5, h6) a:any-link { color: inherit; text-decoration: none; }`.
+  - An action such as "Mark as read" is never underlined, whether it is a `button` or an `a`.
 - Styling may reinforce a warning but never be the only carrier of it.
   Copying text loses its styling, so the warning goes in the text.
 

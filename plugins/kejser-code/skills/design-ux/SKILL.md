@@ -129,6 +129,12 @@ The "In practice" examples come from the user's corrections to a desktop map vie
 - Unclear data is a UX and rendering problem: fix the chart, layout, labels or interaction instead of explaining it.
 - No paragraphs on how to read a chart, what "higher is better" means or how the data was measured, and no hover hints.
 
+### 14. Only links in text look like hyperlinks
+
+- Links inside running text and paragraphs look like hyperlinks.
+- A heading that is a link looks like a heading: its own text colour, no underline.
+- Anything that acts like a button, such as "Mark as read", is not underlined, whether it is built as a button or a link.
+
 ## Updating this skill
 
 Don't edit this skill yourself.
