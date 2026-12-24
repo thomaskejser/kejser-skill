@@ -33,6 +33,8 @@ npx sv add sveltekit-adapter="adapter:static" prettier eslint
 npm i -D gray-matter marked github-slugger marked-shiki shiki @types/node
 ```
 
+Then create `DESIGN_UX.md` next to the stylesheets (see `kejser-code:design-ux`).
+
 ## Rendering
 
 - The root `src/routes/+layout.server.ts` makes the whole site static and JavaScript-free:

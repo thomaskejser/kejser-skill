@@ -1,6 +1,6 @@
 ---
 name: design-ux
-description: UX principles for any user interface: each fact shown once, visuals carry meaning, clean alignment, scarce space, one central palette, light and dark themes, responsive layout. Use whenever designing or changing screens, views, charts, dashboards, icons or colours, and when the user gives UI feedback.
+description: UX principles for any user interface, and the DESIGN_UX.md that records every UX decision next to the stylesheets: each fact shown once, visuals carry meaning, clean alignment, scarce space, one central palette, light and dark themes, responsive layout. Use whenever designing or changing screens, views, charts, dashboards, icons or colours, and when the user gives UI feedback.
 ---
 
 # UX design
@@ -8,6 +8,14 @@ description: UX principles for any user interface: each fact shown once, visuals
 Applies to any user interface, whatever the toolkit.
 Web styling rules live in `kejser-web:css` and `kejser-web:sveltekit`; this skill doesn't repeat them.
 The "In practice" examples come from the user's corrections to a desktop map view: galaxy regions coloured by a metric, with a table beside the map.
+
+## DESIGN_UX.md
+
+- Every UX and aesthetic design decision in a project is recorded in `DESIGN_UX.md`, stored next to the stylesheets.
+  On the web that is the stylesheet folder in `kejser-web:css`.
+- When the user makes or corrects a design decision, record it there in the same change.
+- Creating a new web site creates the document, with the decisions made so far.
+- It describes the design as it is now, like every design document (see `kejser-code:markdown`).
 
 ## How the user iterates
 

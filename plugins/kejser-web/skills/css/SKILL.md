@@ -85,6 +85,7 @@ Pick selectors in this order of preference:
 
 - Import it once, in the root `+layout.svelte`.
 - In a single-app project the sheets live in `src/lib/styles/`, with the entry file `app.css`.
+- `DESIGN_UX.md` sits in the same folder as the sheets and holds every UX design decision (see `kejser-code:design-ux`).
 - When several apps in one repo share a design, the sheets live in a root `style/` folder.
   Each app maps it as `#style` in its `package.json` `"imports"` (`"#style/*": "../style/*"`) and imports `#style/<entry>.css`.
   Vite accepts an import target outside the package; Node doesn't, which is fine for files only Vite loads.
@@ -170,8 +171,7 @@ Every surface works from 320px wide to widescreen.
 ## No comments in stylesheets
 
 - Stylesheets carry no comments: no section banners, no explanations.
-- Reasoning worth keeping goes in a `README.md` next to the sheets.
-  It describes the design as it is now (see `kejser-code:markdown`).
+- Design decisions and reasoning worth keeping go in `DESIGN_UX.md` next to the sheets (see `kejser-code:design-ux`).
 
 ## Review checklist
 

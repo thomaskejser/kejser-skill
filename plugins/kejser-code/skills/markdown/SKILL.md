@@ -118,6 +118,8 @@ Don't ban a word mechanically: if it names a real thing, keep it.
   - `DESIGN.md` describes the high level design decisions and rationale.
   - `DESIGN-<topic>.md` describes a specific design topic in detail.
     Linked to via a table or section in `DESIGN.md`.
+  - `DESIGN_UX.md` holds the UX and aesthetic design decisions.
+    It sits next to the stylesheets, not beside `DESIGN.md` (see `kejser-code:design-ux`).
   - `TODO.md` lists tasks and ideas for future work.
     Agents may park context here for revisiting later
     - While designing and iterating locally, this file may be kept out of git commits.

@@ -38,6 +38,7 @@ How the code itself is written is in `kejser-code:code-style`.
   | Measurements | What was measured                                |
   | Settings     | The settings the design adds                     |
 
+- UX and aesthetic decisions go in `DESIGN_UX.md` next to the stylesheets, not in `DESIGN.md` (see `kejser-code:design-ux`).
 - Measurements has a `### Stack traces` subsection holding profiles with call stacks.
 - When you hit a constraint, write it down where the next author will read it (e.g. `LIMITATIONS.md`) rather than leaving it to be rediscovered.
 - Design that have been confirmed not valid are allowed to kept in `DESIGN-REJECTED.md` with a short explanation of why they were rejected. The main design documents never hold history of how the design got there.

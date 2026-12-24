@@ -26,6 +26,10 @@ A static content site uses `@sveltejs/adapter-static` instead (see `kejser-web:s
 Don't pick React, Vue/Nuxt, Next or a static-site generator for new work unless asked.
 An existing project on another framework stays on it; follow its conventions rather than migrating it.
 
+## Design document
+
+Scaffolding a new web app or site creates `src/lib/styles/DESIGN_UX.md` next to the stylesheets, recording the design decisions made so far (see `kejser-code:design-ux`).
+
 ## Favicon
 
 - Every web app and site has its own favicon.
